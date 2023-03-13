@@ -6,7 +6,7 @@ Unlike other tools, the main idea of the Dockerizer tool is transforming applica
 
 We also know that developers may have multiple projects or they work on updating the app on the development server while production has different software versions. You can easily generate a few sets of configurations that are managed independently.
 
-IMPORTANT! This documentation is for the `3.1-development` branch, which will be released soon. The code is already stable enough, so you can use it.
+IMPORTANT! This documentation is for the `3.1.0-development` branch, which will be released soon. The code is already stable enough, so you can use it.
 
 
 ## Teaser: install Magento with one command
@@ -23,14 +23,28 @@ You will interactively enter all required options or confirm the default ones. A
 1. Add the following environment variables to your `~/.bash_aliases` or other shell configuration file:
 ```shell
 # Where are your projects located?
-export PROJECTS_ROOT_DIR=${HOME}/misc/apps/
+export DOCKERIZER_PROJECTS_ROOT_DIR=${HOME}/misc/apps/
 # Where to put SSL certificates for your applications?
-export SSL_CERTIFICATES_DIR=${HOME}/misc/certs/
+export DOCKERIZER_SSL_CERTIFICATES_DIR=${HOME}/misc/certs/
 ```
 Restart your shell or run `source ~/.bash_aliases` (or another command for your shell) to apply the changes.
+
 2. Ensure that ports `80` and `443` are free on your machine. They will be used by the [Traefik reverse-proxy](https://traefik.io/) to serve your applications.
-3. Run `php bin/dockerizer traefik:install`.
-4. Add `auth.json` to `dockerizer_for_php/app/config/` directory. Required for Magento-related commands.
+3. Add `auth.json` to `dockerizer_for_php/app/config/` directory. Required for Magento-related commands.
+4. Install Traefik reverse-proxy `php bin/dockerizer traefik:install`.
+```shell
+cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"
+mkdir ./traefik-reverse-proxy
+cd ./traefik-reverse-proxy/
+php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template --template=traefik
+mv ./.dockerizer/reverse-proxy/* ./
+rm -rf ./.dockerizer/
+# Configure DOCKERIZER_TRAEFIK_SSL_CONFIGURATION_FILE
+printf '\nDOCKERIZER_TRAEFIK_SSL_CONFIGURATION_FILE=%straefik-reverse-proxy/traefik/configuration/certificates.toml' "${DOCKERIZER_PROJECTS_ROOT_DIR}" >> ${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/.env.local
+docker-compose up -d
+```
+Visit [Traefik Dashboard](http://traefik.docker.local/dashboard/) to ensure that it works.
+
 5. Optionally, make the file `/etc/hosts` writable by your user: `sudo setfacl -m "${USER}":rw /etc/hosts`. This will allow the tool to add domains to it without a need to enter password. Do this at your own responsibility.
 
 
