@@ -13,7 +13,7 @@ Lat's assume that developers should have access to the limited set of S3 buckets
 
 You can implement another access schema that better suits your needs. This is an example one to demonstrate how the things work.
 
-### Step 1: Create IAM groups for different access levels ###
+### Step 1: Create IAM groups ###
 
 1. Log in to the AWS Management Console and navigate to the IAM service.
 2. Click on `User Groups` in the left-hand menu, then click the `Create Group` button.
@@ -21,7 +21,7 @@ You can implement another access schema that better suits your needs. This is an
 4. Repeat this process to create additional groups for different access levels as needed.
 
 We recommend creating group per project, per projects group or per client. For example, in the Default Value we create
-a group to provide access to the bucket related to a particular client.
+a group to provide access to the bucket related to a particular client and their projects.
 
 ### Step 2: Create IAM policies that grant access to specific S3 buckets ###
 
@@ -71,6 +71,11 @@ Replace `your-bucket-name` with the name of the actual bucket you want to grant 
 ### Step 5: Instruct developers to configure the AWS CLI with their IAM user credentials ###
 
 See the next article `Using AWS credentials with Dockerizer`
+
+### Additional IAM user with global access ###
+
+Configure one IAM user that can read all relevant S3 buckets. This user is required for the CI/CD pipeline to download
+the database dump to the S3 bucket (see `GitLab pipeline to build DB images`).
 
 ### IAM Identity Center ###
 

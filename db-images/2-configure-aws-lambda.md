@@ -46,10 +46,12 @@ zip deployment-package.zip lambda_function.py
 
 Deploy the result archive to AWS Lambda.
 
-### Configure triggers ###
+### Trigger configuration ###
 
 Trigger configuration includes:
+- Trigger source: `S3`
+- Bucket: choose a bucket
 - Event types: `All object create events` (`s3:ObjectCreated:*`)
-- Suffix: `.json`
+- Suffix: `.json`. Thus, only the metadata file update (which happens after the dump upload) triggers the CI/CD pipeline.
 
-Thus, only the metadata file update (which happens after the dump upload) triggers the CI/CD pipeline.
+Important! Be sure to add a new trigger after creating every new bucket.

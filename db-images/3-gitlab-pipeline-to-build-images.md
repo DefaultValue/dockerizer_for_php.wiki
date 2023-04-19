@@ -7,17 +7,17 @@ This command:
 - Downloads the dump and metadata files
 - Runs database Docker container original `my.cnf` plus the following configuration: `datadir=/var/lib/mysql_datadir/`
 - Imports database with `docker:mysql:import-db -f` command
-- Tags the image with the `:latest` and `:<datetime>` tags
+- Tags the image with the `:latest` and `:<Y-m-d-H-i-s>` tags
 - Pushes the image to the registry
 
-Changing the `datadir` is mandatory because the data must be stored inside the container instead of the volume.
+Changing the MySQL `datadir` is mandatory because the data must be stored inside the container instead of the volume.
 
 Later we plan to implement `Dockerizer in Docker` and have a pre-build container.
 
 Pipeline requires the following environment variables to run:
-- `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` - for GitLab to access any bucket and pull database dump
-- `DOCKERIZER_AWS_S3_REGION` / `DOCKERIZER_AWS_S3_BUCKET` / `DOCKERIZER_AWS_S3_OBJECT_KEY` - data supplied by the ASW Lambda
-- `CI_JOB_TOKEN` / `CI_REGISTRY_USER` / `CI_REGISTRY` - internal GitLab pipeline variables to push data to the registry once the image is ready
+- `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` - download files from any S3 bucket
+- `DOCKERIZER_AWS_S3_REGION` / `DOCKERIZER_AWS_S3_BUCKET` / `DOCKERIZER_AWS_S3_OBJECT_KEY` - know what to download. These variables are passed by the ASW Lambda
+- `DOCKERIZER_DOCKER_REGISTRY_USER` / `DOCKERIZER_DOCKER_REGISTRY_PASSWORD` - registry credentials. Registry URL is extracted from the `target_image` in the metadata file.
 
 ### Setting up a pipeline ###
 
@@ -69,11 +69,11 @@ docker_build:
       -e DOCKERIZER_AWS_S3_REGION=$DOCKERIZER_AWS_S3_REGION
       -e DOCKERIZER_AWS_S3_BUCKET=$DOCKERIZER_AWS_S3_BUCKET
       -e DOCKERIZER_AWS_S3_OBJECT_KEY=$DOCKERIZER_AWS_S3_OBJECT_KEY
-      -e CI_JOB_TOKEN=$CI_JOB_TOKEN
-      -e CI_REGISTRY_USER=$CI_REGISTRY_USER
-      -e CI_REGISTRY=$CI_REGISTRY
-      $(docker build -q .) sh -c 'echo $CI_JOB_TOKEN | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin ; php bin/dockerizer docker:mysql:reconstruct-db'
+      -e DOCKERIZER_DOCKER_REGISTRY_USER=$DOCKERIZER_DOCKER_REGISTRY_USER
+      -e DOCKERIZER_DOCKER_REGISTRY_PASSWORD=$DOCKERIZER_DOCKER_REGISTRY_PASSWORD
+      $(docker build -q .) php bin/dockerizer docker:mysql:reconstruct-db
   after_script:
+    - docker logout # The token is valid for a job time. But we're just following better practices
     - docker image prune -f --filter label=whoami=dockerizer_image
     # Remove parent image. Redirect error to output if there was an error downloading the image
     - docker image rm php:8.1.1-cli 2>&1 || true
@@ -99,3 +99,12 @@ RUN echo 'DOCKERIZER_PROJECTS_ROOT_DIR=/apps/' > .env.local
 ```
 
 Most simple implementation includes placing these who files in a single GitLab repository and configuring environment variables in it.
+
+### Pushing to registry ###
+
+By default, the pipeline won't be able to push Docker images to any registry other than its own. Right now `CI_JOB_TOKEN` and [GitLab CI/CD job token](https://docs.gitlab.com/ee/ci/jobs/ci_job_token.html#add-a-project-to-the-inbound-job-token-scope-allowlist) article
+don't help to achieve this. Thus:
+- Create a special `Database Image Builder` user in GitLab.
+- Generate a personal access token with registry read/write access for this user.
+- Use username and token for `DOCKERIZER_DOCKER_REGISTRY_USER` and `DOCKERIZER_DOCKER_REGISTRY_PASSWORD` masked protected environment variables.
+- Add this user to the project with the `Developer` access level.
