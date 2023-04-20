@@ -1,5 +1,7 @@
 # How it works #
 
+[[https://github.com/defaultvalue/dockerizer_for_php/wiki/build-db-image.jpg|alt=build-db-image]]
+
 ### Step 1. Push the DB image to ASW S3 ###
 
 CLI commands `docker:mysql:import-db` or `docker:mysql:upload-to-aws` push DB dump to the AWS S3 bucket.
