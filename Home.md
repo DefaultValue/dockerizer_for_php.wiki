@@ -34,7 +34,7 @@ Restart your shell or run `source ~/.bash_aliases` (or another command for your 
 4. Install Traefik reverse-proxy `php bin/dockerizer traefik:install`.
 ```shell
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"
-mkdir ./traefik-reverse-proxy
+mkdir ./traefik-reverse-proxy/
 cd ./traefik-reverse-proxy/
 php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template --template=traefik
 mv ./.dockerizer/reverse-proxy/* ./
@@ -69,3 +69,8 @@ This command will:
 After running this single command, you're ready to run the Docker composition that serves your app, or you can modify the generated files to fit your needs.
 
 We're working on adding more documentation here. Meanwhile, you can run the tool and check commands help.
+
+# Dockerizer limitations #
+
+1. MySQL password must not contain single quotes (`'`), double quotes (`"`), or backslash (``\``). Unfortunately, entrypoint scripts in different MySQL images use password environment variable in a different way. It is almost impossible to make it work with all of them. Thus, we decided to limit the password to a string without quotes. Other special characters are allowed.
+2. Remember that `$` character in the MySQL password becomes `$$` in the YAML files. Thus, `$$$` becomes `$$$$$$` in your docker compose file. This is a limitation of the YAML format.
