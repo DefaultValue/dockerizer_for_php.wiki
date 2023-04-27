@@ -16,14 +16,11 @@ becomes a part of the import process and does not require any additional actions
 
 ### Usage ###
 
-Simple import into the container:
+Example usage:
 
 ```shell
 php bin/dockerizer docker:mysql:import-db <dump> -c <container>
 ```
-
-Note that MySQL container must include the `MYSQL_USER`/`MYSQL_PASSWORD`/`MYSQL_DATABASE` or respective MariaDB
-environment variables.
 
 Arguments and options:
 - `<dump>` (first argument): Path to the dump file. Can be either `.sql` or `.sql.gz` file.
