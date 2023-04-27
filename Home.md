@@ -1,4 +1,4 @@
-# Welcome to the Dockerizer wiki!
+# Welcome to the Dockerizer wiki! #
 
 This tool helps quickly generate Docker compositions for your projects. It can do exciting things like importing MySQL dumps or generating MySQL Docker images from database dumps and metadata. Started as a project to help with Magento & PHP development, it transforms into the language-agnostic docker compose helper tool.
 
@@ -9,7 +9,7 @@ We also know that developers may have multiple projects or they work on updating
 IMPORTANT! This documentation is for the `3.1.0-development` branch, which will be released soon. The code is already stable enough, so you can use it.
 
 
-## Teaser: install Magento with one command
+## Teaser: Install Magento with one command ##
 
 ```shell
 php bin/dockerizer magento:setup 2.4.5-p2
@@ -18,7 +18,7 @@ php bin/dockerizer magento:setup 2.4.5-p2
 You will interactively enter all required options or confirm the default ones. All Docker-related files will be available inside your project without committing them. See the documentation for the `magento:setup` command for more details about the command options and what it does.
 
 
-## Configuring the tool
+## Configuring the tool ##
 
 1. Add the following environment variables to your `~/.bash_aliases` or other shell configuration file:
 ```shell
@@ -48,7 +48,7 @@ Visit [Traefik Dashboard](http://traefik.docker.local/dashboard/) to ensure that
 5. Optionally, make the file `/etc/hosts` writable by your user: `sudo setfacl -m "${USER}":rw /etc/hosts`. This will allow the tool to add domains to it without a need to enter password. Do this at your own responsibility.
 
 
-## Generating compositions
+## Generating compositions ##
 
 ```shell
 php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template \

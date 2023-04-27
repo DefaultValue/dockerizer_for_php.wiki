@@ -1,0 +1,66 @@
+**Command**: `docker:mysql:import-db`
+
+### Description ###
+
+The command performs two actions:
+1. Import the database from the `.sql` or `.sql.gz` file into a Docker container.
+2. Optionally upload the dump to AWS S3 (see `docker:mysql:upload-to-aws` command and @TODO: add a link to the `How it works` page).
+
+The idea is that developers often get databases from live or other servers to refresh local data. After importing
+the DB, they can easily upload it to AWS S3 to share with other developers, use the DB image in CI/CD pipelines, etc.
+Refreshing a database image becomes a natural process even if you aren't able to configure cron jobs to do this.
+This is quite a common situation when a company has many projects from different clients that are hosted on different
+servers. Developers may need to manually create a DB dump from some server management console. But uploading to AWS
+becomes a part of the import process and does not require any additional actions. See
+(@TODO: add a link to the How it works page) for more information.
+
+### Usage ###
+
+Simple import into the container:
+
+```shell
+php bin/dockerizer docker:mysql:import-db <dump> -c <container>
+```
+
+Note that MySQL container must include the `MYSQL_USER`/`MYSQL_PASSWORD`/`MYSQL_DATABASE` or respective MariaDB
+environment variables.
+
+Arguments and options:
+- `<dump>` (first argument): Path to the dump file. Can be either `.sql` or `.sql.gz` file.
+- `-c` (`--container`, required): container name or ID.
+- `-t` (`--target-image`, optional): Docker image name including registry domain (if needed) and excluding tags. If not specified, the image name is taken from the container's label `com.default-value.docker.registry.target-image`.
+- `-f` (`--force`, optional): ignore free space requirements (x1.6 from the uncompressed dump size).
+- `--aws` (optional): force upload to AWS without a prompt. Missing this option in the non-interactive move (`-n`) means that the upload is not processed.
+
+### How it works ###
+
+1. Check that the file mime type is one of: `application/sql`, `text/plain`, `application/gzip`.
+2. Check MySQL container environment variables for username/password/db and try to connect to the database to ensure they are correct.
+3. Import the dump into the container.
+4. Upload archive to the AWS S3.
+
+Here are some examples and the results you should get:
+
+```text
+Example 1: `dump.sql` is 5GB, free space on the host machine is 20GB
+Result: free disk space is > dump size * 2.6. Dump copied inside a container. You have a choice: continue import or do
+this manually to see all possible errors and warnings. Respective commands for manual import are present in the console.
+
+Example 2: `dump.sql` is 10GB, free space on the host machine is 20GB
+Result: free disk space is > dump size * 1.7. Dump is archived and imported automatically.
+
+Example 3: `dump.sql` is 15GB, free space on the host machine is 20GB
+Result: free disk space is < dump size * 1.7. Command throws an error.
+
+Example 4: `dump.sql.gz` is 1GB, free space on the host machine is 20GB
+Result: Depends on the uncompressed dump size. Dump can be uncompressed like in the `Example 1` if there is enough free
+space, or it will fall back to an archive import like in the `Example 2`.
+```
+
+### Required environment variables ###
+
+None for this command. See `docker:mysql:upload-to-aws` command for AWS S3 upload requirements. @TODO: add link
+
+### Other commands called ###
+
+- `docker:mysql:upload-to-aws` (optional)
