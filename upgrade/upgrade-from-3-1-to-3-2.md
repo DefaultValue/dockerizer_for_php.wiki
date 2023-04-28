@@ -19,7 +19,7 @@ export SSL_CERTIFICATES_DIR=$DOCKERIZER_SSL_CERTIFICATES_DIR
 
 Remove old variable `PROJECTS_ROOT_DIR`.
 
-Run `source ~/.bash_aliases` in all opened terminal windows to apply changes. Alternatively, you can restart your computer.
+Run `source ~/.bashrc` in all opened terminal windows to apply changes. Alternatively, you can restart your computer.
 
 ### 2. Upgrade Dockerizer ###
 

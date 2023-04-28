@@ -27,7 +27,7 @@ export DOCKERIZER_PROJECTS_ROOT_DIR=${HOME}/misc/apps/
 # Where to put SSL certificates for your applications?
 export DOCKERIZER_SSL_CERTIFICATES_DIR=${HOME}/misc/certs/
 ```
-Restart your shell or run `source ~/.bash_aliases` (or another command for your shell) to apply the changes.
+Restart your shell or run `source ~/.bashrc` (or another command for your shell) to apply the changes.
 
 2. Ensure that ports `80` and `443` are free on your machine. They will be used by the [Traefik reverse-proxy](https://traefik.io/) to serve your applications.
 3. Add `auth.json` to `dockerizer_for_php/app/config/` directory. Required for Magento-related commands.

@@ -27,7 +27,13 @@ Arguments and options:
 - `-c` (`--container`, required): container name or ID.
 - `-t` (`--target-image`, optional): Docker image name including registry domain (if needed) and excluding tags. If not specified, the image name is taken from the container's label `com.default-value.docker.registry.target-image`.
 - `-f` (`--force`, optional): ignore free space requirements (x1.6 from the uncompressed dump size).
+- `-e` (`--exec`, optional): execute import command instead of suggesting a manual tun when possible.
 - `--aws` (optional): force upload to AWS without a prompt. Missing this option in the non-interactive move (`-n`) means that the upload is not processed.
+
+### CAUTION! ###
+
+The database dump must not contain invalid `DEFINER` for triggers, procedures, functions, and views. If it does, you
+must manually remove it with the following command: `sed -i 's/DEFINER=[^*]*\*/\*/g' dump.sql`.
 
 ### How it works ###
 

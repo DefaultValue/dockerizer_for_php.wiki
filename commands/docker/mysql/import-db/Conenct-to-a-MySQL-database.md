@@ -16,7 +16,7 @@ php bin/dockerizer docker:mysql:connect -c <container>
 
 Options:
 - `-c` (`--container`, required): container name or ID.
-- `-f` (`--force`, optional): connect instead of returning a connection string.
+- `-e` (`--exec`, optional): connect instead of returning a connection string.
 
 ### Required environment variables ###
 
