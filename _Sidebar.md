@@ -13,4 +13,9 @@
 * [docker:mysql:export-db](https://github.com/DefaultValue/dockerizer_for_php/wiki/Export-MySQL-database-from-the-Docker-container)
 ### MySQL database images ###
 * [Building MySQL images with DB: how it works](https://github.com/DefaultValue/dockerizer_for_php/wiki/1.-Building-MySQL-images-with-DB)
-*
+* [Configure AWS Lambda](https://github.com/DefaultValue/dockerizer_for_php/wiki/2.-Configure-AWS-Lambda)
+* [Gitlab pipeline to build images](https://github.com/DefaultValue/dockerizer_for_php/wiki/3.-Gitlab-pipeline-to-build-images)
+* [Managing AWS S3 access](https://github.com/DefaultValue/dockerizer_for_php/wiki/4.-Managing-AWS-S3-access)
+* [Using AWS credentials with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/5.-Using-AWS-credentials-with-Dockerizer)
+* [Access management cheat-sheet](https://github.com/DefaultValue/dockerizer_for_php/wiki/6.-Access-management-cheat-sheet)
+* [FAQ](https://github.com/DefaultValue/dockerizer_for_php/wiki/7.-FAQ)
