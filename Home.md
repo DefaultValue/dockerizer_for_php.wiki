@@ -1,13 +1,19 @@
 # Welcome to the Dockerizer wiki! #
 
-This tool helps quickly generate Docker compositions for your projects. It can do exciting things like importing MySQL dumps or generating MySQL Docker images from database dumps and metadata. Started as a project to help with Magento & PHP development, it transforms into the language-agnostic docker compose helper tool.
+This tool helps quickly generate Docker compositions for your projects. It can do exciting things like importing MySQL
+dumps or generating MySQL Docker images from database dumps and metadata. Started as a project to help with Magento
+& PHP development, it transforms into the language-agnostic docker compose helper tool.
 
-Unlike other tools, the main idea of the Dockerizer tool is transforming application system requirements into `docker-compose.yaml` files. Developers have only a limited set of available preconfigured services for every application. This makes generating and sharing correct development environments much easier without paying for cloud solutions.
+Unlike other tools, the main idea of the Dockerizer tool is transforming application system requirements into
+`docker-compose.yaml` files. Developers have only a limited set of available preconfigured services for every
+application. This makes generating and sharing correct development environments much easier without paying for cloud solutions.
 
-We also know that developers may have multiple projects or they work on updating the app on the development server while production has different software versions. You can easily generate a few sets of configurations that are managed independently.
+We also know that developers may have multiple projects or they work on updating the app on the development server
+while production has different software versions. You can easily generate a few sets of configurations that are managed
+independently.
 
-IMPORTANT! This documentation is for the `3.1.0-development` branch, which will be released soon. The code is already stable enough, so you can use it.
-
+IMPORTANT! This documentation is for the `3.2.0-development` branch, which will be released soon.
+The code is already stable enough, so you can use it.
 
 ## Teaser: Install Magento with one command ##
 
@@ -15,10 +21,11 @@ IMPORTANT! This documentation is for the `3.1.0-development` branch, which will 
 php bin/dockerizer magento:setup 2.4.5-p2
 ```
 
-You will interactively enter all required options or confirm the default ones. All Docker-related files will be available inside your project without committing them. See the documentation for the `magento:setup` command for more details about the command options and what it does.
+You will interactively enter all required options or confirm the default ones. All Docker-related files will be
+available inside your project without committing them. See the documentation for the `magento:setup`
+command for more details about the command options and what it does.
 
-
-## Configuring the tool ##
+# Configuring the tool #
 
 1. Add the following environment variables to your `~/.bash_aliases` or other shell configuration file:
 ```shell
@@ -47,8 +54,7 @@ Visit [Traefik Dashboard](http://traefik.docker.local/dashboard/) to ensure that
 
 5. Optionally, make the file `/etc/hosts` writable by your user: `sudo setfacl -m "${USER}":rw /etc/hosts`. This will allow the tool to add domains to it without a need to enter password. Do this at your own responsibility.
 
-
-## Generating compositions ##
+# Generating Docker compositions #
 
 ```shell
 php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template \
@@ -68,9 +74,9 @@ This command will:
 
 After running this single command, you're ready to run the Docker composition that serves your app, or you can modify the generated files to fit your needs.
 
-We're working on adding more documentation here. Meanwhile, you can run the tool and check commands help.
+See full description here: [composition:build-from-template](https://github.com/DefaultValue/dockerizer_for_php/wiki/Build-composition-from-template)
 
 # Dockerizer limitations #
 
 1. MySQL password must not contain single quotes (`'`), double quotes (`"`), or backslash (``\``). Unfortunately, entrypoint scripts in different MySQL images use password environment variable in a different way. It is almost impossible to make it work with all of them. Thus, we decided to limit the password to a string without quotes. Other special characters are allowed.
-2. Remember that `$` character in the MySQL password becomes `$$` in the YAML files. Thus, `$$$` becomes `$$$$$$` in your docker compose file. This is a limitation of the YAML format.
+2. Remember that `$` character in the MySQL password becomes `$$` in the YAML files. Thus, `$$$` becomes `$$$$$$` in your `docker-compose*.yaml` files. This is a specifics of the YAML format.
