@@ -19,6 +19,7 @@ It is also worth using network aliases and access the container by its domain na
 
 Though, this command may still be useful for debugging purposes or in some specific cases.
 
-### Command options ###
+### Command arguments and options ###
 
+- `service-name` (first argument, required): Service name in the `docker-compose*.yaml`.
 - `--path` (optional): Path to docker-compose files. Default: `getcwd()`.

@@ -1,4 +1,4 @@
-**Command**: `docker:mysql:export-db`
+# `docker:mysql:export-db` #
 
 ### Description ###
 
@@ -12,9 +12,23 @@ Example usage:
 php bin/dockerizer docker:mysql:connect -c <container>
 ```
 
-Options:
+Advanced usage with aliases:
+
+```shell
+# Export a global variable containing the path to your projects root directory
+export DOCKERIZER_PROJECTS_ROOT_DIR=${HOME}/misc/apps/
+# Alias to run Dockerizer from any directory
+alias DOCKERIZER='php -d xdebug.mode=off ${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer'
+# Run `EXPORTDB -e -a` to export create a compressed dump of a MySQL database.
+# You should be in the directory containing `docker-compose.yaml` file.
+alias EXPORTDB='DOCKERIZER docker:mysql:export-db -c $(DOCKERIZER composition:get-container-name mysql)'
+```
+
+### Command options ###
+
 - `-c` (`--container`, required): container name or ID.
-- `-e` (`--exec`, optional): connect instead of returning a connection string.
+- `-e` (`--exec`, optional, flag): connect instead of returning a connection string.
+- `-a` (`--archive`, optional, flag): archive dump with `gzip`.
 
 ### How it works ###
 

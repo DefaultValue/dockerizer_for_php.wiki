@@ -25,6 +25,7 @@ alias DOCKERIZER='php -d xdebug.mode=off ${DOCKERIZER_PROJECTS_ROOT_DIR}dockeriz
 alias CI='docker exec -it $(DOCKERIZER composition:get-container-name php) composer install'
 ```
 
-### Command options ###
+### Command arguments and options ###
 
+- `service-name` (first argument, required): Service name in the `docker-compose*.yaml`.
 - `--path` (optional): Path to docker-compose files. Default: `getcwd()`.
