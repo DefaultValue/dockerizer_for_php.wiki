@@ -3,8 +3,8 @@
 ***
 ### Docker compositions ###
 * [composition:build-from-template](https://github.com/DefaultValue/dockerizer_for_php/wiki/Build-composition-from-template)
-    * [Composition templates]()
-    * [Adding Docker services]()
+* [composition:get-container-name](https://github.com/DefaultValue/dockerizer_for_php/wiki/Get-container-name-by-service-name)
+* [composition:get-container-ip](https://github.com/DefaultValue/dockerizer_for_php/wiki/Get-container-ip-by-service-name)
 ***
 ### Databases ###
     * [General information]()
