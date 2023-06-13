@@ -4,7 +4,7 @@
 
 The command performs two actions:
 1. Import the database from the `.sql` or `.sql.gz` file into a Docker container.
-2. Optionally upload the dump to AWS S3 (see  @TODO: add a link `docker:mysql:upload-to-aws` command and [Building MySQL images with DB: how it works](https://github.com/DefaultValue/dockerizer_for_php/wiki/1.-Building-MySQL-images-with-DB)).
+2. Optionally upload the dump to AWS S3 (see  [docker:mysql:upload-to-aws](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upload-DB-dump-to-AWS-S3) command and [Building MySQL images with DB: how it works](https://github.com/DefaultValue/dockerizer_for_php/wiki/1.-Building-MySQL-images-with-DB)).
 
 The idea is that developers often get databases from live or other servers to refresh local data. After importing
 the DB, they can easily upload it to AWS S3 to share with other developers, use the DB image in CI/CD pipelines, etc.
@@ -79,4 +79,4 @@ Inside a Docker container:  `MYSQL_USER`/`MYSQL_PASSWORD`/`MYSQL_DATABASE` or re
 
 ### Other commands called ###
 
-- `docker:mysql:upload-to-aws` (optional, @TODO: add a link to the command)
+- [docker:mysql:upload-to-aws](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upload-DB-dump-to-AWS-S3)

@@ -10,6 +10,10 @@
 * [docker:mysql:connect](https://github.com/DefaultValue/dockerizer_for_php/wiki/Conenct-to-a-MySQL-database)
 * [docker:mysql:export-db](https://github.com/DefaultValue/dockerizer_for_php/wiki/Export-MySQL-database-from-the-Docker-container)
 * [docker:mysql:import-db](https://github.com/DefaultValue/dockerizer_for_php/wiki/Import-MySQL-database-into-the-Docker-container)
+* [docker:mysql:upload-to-aws](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upload-DB-dump-to-AWS-S3)
+* [docker:mysql:generate-metadata](https://github.com/DefaultValue/dockerizer_for_php/wiki/Generate-MySQL-metadata-file)
+* [docker:mysql:reconstruct-db](https://github.com/DefaultValue/dockerizer_for_php/wiki/Create-DB-image-from-metadata-and-dump)
+* [docker:mysql:test-metadata](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-metadata-by-generating-DB-images)
 ### MySQL database images ###
 * [Building MySQL images with DB: how it works](https://github.com/DefaultValue/dockerizer_for_php/wiki/1.-Building-MySQL-images-with-DB)
 * [Configure AWS Lambda](https://github.com/DefaultValue/dockerizer_for_php/wiki/2.-Configure-AWS-Lambda)
