@@ -7,7 +7,7 @@
 * [composition:get-container-ip](https://github.com/DefaultValue/dockerizer_for_php/wiki/Get-container-ip-by-service-name)
 ***
 ### Databases ###
-* [docker:mysql:connect](https://github.com/DefaultValue/dockerizer_for_php/wiki/Conenct-to-a-MySQL-database)
+* [docker:mysql:connect](https://github.com/DefaultValue/dockerizer_for_php/wiki/Connect-to-a-MySQL-database)
 * [docker:mysql:export-db](https://github.com/DefaultValue/dockerizer_for_php/wiki/Export-MySQL-database-from-the-Docker-container)
 * [docker:mysql:import-db](https://github.com/DefaultValue/dockerizer_for_php/wiki/Import-MySQL-database-into-the-Docker-container)
 * [docker:mysql:upload-to-aws](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upload-DB-dump-to-AWS-S3)

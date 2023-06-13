@@ -19,8 +19,8 @@ pipeline trigger request.
 
 ### Command options ###
 
-- `test-mode` (optional): Enable test mode. Default: `false`.
-- `metadata` (optional): Metadata file content (for test only).
+- `--test-mode` (optional): Enable test mode. Default: `false`.
+- `-m` (`--metadata`, optional): Metadata file content (for test only).
 
 In the test mode this command will:
 - Use the DB dump in `<project_root>/var/tmp/database.sql.gz`. You must place it there manually.

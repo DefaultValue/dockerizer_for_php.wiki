@@ -77,6 +77,6 @@ space, or it will fall back to an archive import like in the `Example 2`.
 
 Inside a Docker container:  `MYSQL_USER`/`MYSQL_PASSWORD`/`MYSQL_DATABASE` or respective MariaDB environment variables.
 
-### Other commands called ###
+### Executes other commands ###
 
 - [docker:mysql:upload-to-aws](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upload-DB-dump-to-AWS-S3)

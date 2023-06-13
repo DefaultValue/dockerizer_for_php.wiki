@@ -23,13 +23,13 @@ Check for more information: [Building MySQL images with DB: how it works](https:
 Example usage:
 
 ```shell
-php bin/dockerizer docker:mysql:generate-metadata <container_name>
+php bin/dockerizer docker:mysql:generate-metadata <container>
 ```
 
 ### Command arguments ###
 
-- `<container_name>` (first argument): MySQL container name.
-- `--target-image` (optional): target image name. If not specified, the command will ask for it interactively.
+- `<container>` (first argument): MySQL container name.
+- `-t` (`--target-image`, optional): Docker image name including registry domain (if needed) and excluding tags. If not specified, the command will ask for it interactively.
 
 There are several ways to supply Docker image name:
 - Explicitly pass is via the `--target-image` option
@@ -44,3 +44,8 @@ to make distinguishing DBs easier.
 
 Inside a Docker container:  `MYSQL_USER`/`MYSQL_PASSWORD`/`MYSQL_DATABASE` or respective MariaDB environment variables.
 Without them, it will be impossible to generate a new image with the proper credentials.
+
+### Called from other commands ###
+
+- [docker:mysql:upload-to-aws](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upload-DB-dump-to-AWS-S3)
+- [docker:mysql:test-metadata](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-metadata-by-generating-DB-images)

@@ -31,9 +31,15 @@ In the nearest version, templates will be extracted into the separate repository
 - `--dump` (options): write the result files to the filesystem. Default: `true`. Is used internally by the `magento:setup` command. Dry run mode may be added later.
 - `--domains` (required): a list of project domains. For now, it is required even for the CLI compositions. Maybe this will be changed in the future.
 - `--template` (required): a template name. Check available templates here: Check available templates here: [composition templates](https://github.com/DefaultValue/dockerizer_for_php/tree/master/templates/vendor/defaultvalue/dockerizer-templates/composition).
-- `--required-services` (optional): a list of required services. If not provided, you will be asked to provide them interactively.
-- `--optional-services` (optional): a list of optional services. If not provided, you will be asked to provide them interactively.
-- `-f` (`--force`, required): force the command to stop and delete existing files if any.
+- `--required-services` (optional): a list of required services.
+- `--optional-services` (optional): a list of optional services.
+- `-f` (`--force`, optional): force the command to stop and delete existing files if any.
+
+You can enter `templates`, `domains`, `required-services`, `optional-services` in the interactive mode.
+
+The command will select a service automatically if there is only one option available. For example, if some Magento
+version supports only one Elasticsearch version, the command will select it automatically. If there are multiple options,
+the command will ask you to select one.
 
 ### How it works ###
 
@@ -64,4 +70,4 @@ Running the same with development tools like xDebug and phpMyAdmin: `docker-comp
 
 ### Required environment variables ###
 
-`SSL_CERTIFICATES_DIR` in the `docker-compose.yaml` - the directory where SSL certificates are stored.
+- `SSL_CERTIFICATES_DIR` in the `docker-compose.yaml` - the directory where SSL certificates are stored.
