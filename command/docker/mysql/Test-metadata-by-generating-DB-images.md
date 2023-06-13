@@ -28,7 +28,7 @@ Place test database dump here: `./var/tmp/database.sql.gz`
 
 ### Required environment variables ###
 
-- `SSL_CERTIFICATES_DIR` in the `docker-compose.yaml` - the directory where SSL certificates are stored.
+- `DOCKERIZER_SSL_CERTIFICATES_DIR` in the `docker-compose.yaml` - the directory where SSL certificates are stored.
 
 ### Executes other commands ###
 

@@ -27,8 +27,8 @@ alias EXPORTDB='DOCKERIZER docker:mysql:export-db -c $(DOCKERIZER composition:ge
 ### Command options ###
 
 - `-c` (`--container`, required): container name or ID.
-- `-e` (`--exec`, optional, flag): connect instead of returning a connection string.
-- `-a` (`--archive`, optional, flag): archive dump with `gzip`.
+- `-e` (`--exec`, flag): connect instead of returning a connection string.
+- `-a` (`--archive`, flag): archive dump with `gzip`.
 
 ### How it works ###
 

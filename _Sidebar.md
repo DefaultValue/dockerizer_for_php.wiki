@@ -14,6 +14,13 @@
 * [docker:mysql:generate-metadata](https://github.com/DefaultValue/dockerizer_for_php/wiki/Generate-MySQL-metadata-file)
 * [docker:mysql:reconstruct-db](https://github.com/DefaultValue/dockerizer_for_php/wiki/Create-DB-image-from-metadata-and-dump)
 * [docker:mysql:test-metadata](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-metadata-by-generating-DB-images)
+***
+### Magento ###
+* [magento:setup](https://github.com/DefaultValue/dockerizer_for_php/wiki/Install-Magento)
+* [magento:test-templates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-templates)
+* [magento:test-dockerfiles](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-DV-PHP-Dockerfies)
+### Other ###
+* [Install Symfony with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/Install-Symfony-with-Dockerizer)
 ### MySQL database images ###
 * [Building MySQL images with DB: how it works](https://github.com/DefaultValue/dockerizer_for_php/wiki/1.-Building-MySQL-images-with-DB)
 * [Configure AWS Lambda](https://github.com/DefaultValue/dockerizer_for_php/wiki/2.-Configure-AWS-Lambda)

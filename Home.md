@@ -12,13 +12,10 @@ We also know that developers may have multiple projects or they work on updating
 while production has different software versions. You can easily generate a few sets of configurations that are managed
 independently.
 
-IMPORTANT! This documentation is for the `3.2.0-development` branch, which will be released soon.
-The code is already stable enough, so you can use it.
-
 ## Teaser: Install Magento with one command ##
 
 ```shell
-php bin/dockerizer magento:setup 2.4.5-p2
+php bin/dockerizer magento:setup 2.4.6
 ```
 
 You will interactively enter all required options or confirm the default ones. All Docker-related files will be
@@ -53,6 +50,8 @@ docker-compose up -d
 Visit [Traefik Dashboard](http://traefik.docker.local/dashboard/) to ensure that it works.
 
 5. Optionally, make the file `/etc/hosts` writable by your user: `sudo setfacl -m "${USER}":rw /etc/hosts`. This will allow the tool to add domains to it without a need to enter password. Do this at your own responsibility.
+
+Tell us if you think there should be installation command to make this process easier.
 
 # Generating Docker compositions #
 

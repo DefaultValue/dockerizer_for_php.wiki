@@ -29,7 +29,7 @@ alias CONNECT='DOCKERIZER docker:mysql:connect -c $(DOCKERIZER composition:get-c
 ### Command options ###
 
 - `-c` (`--container`, required): container name or ID.
-- `-e` (`--exec`, optional, flag): connect instead of returning a connection string.
+- `-e` (`--exec`, flag): connect instead of returning a connection string.
 
 ### Required environment variables ###
 

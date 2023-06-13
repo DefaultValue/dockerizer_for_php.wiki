@@ -28,7 +28,7 @@ In the nearest version, templates will be extracted into the separate repository
 ### Command options ###
 
 - `--path` (optional): set the path to the project root directory. Default: `getcwd()`.
-- `--dump` (options): write the result files to the filesystem. Default: `true`. Is used internally by the `magento:setup` command. Dry run mode may be added later.
+- `--no-dump` (flag): write the result files to the filesystem. Default: `true`. Is used internally by the `magento:setup` command. Dry run mode may be added later.
 - `--domains` (required): a list of project domains. For now, it is required even for the CLI compositions. Maybe this will be changed in the future.
 - `--template` (required): a template name. Check available templates here: Check available templates here: [composition templates](https://github.com/DefaultValue/dockerizer_for_php/tree/master/templates/vendor/defaultvalue/dockerizer-templates/composition).
 - `--required-services` (optional): a list of required services.
@@ -37,7 +37,7 @@ In the nearest version, templates will be extracted into the separate repository
 
 You can enter `templates`, `domains`, `required-services`, `optional-services` in the interactive mode.
 
-The command will select a service automatically if there is only one option available. For example, if some Magento
+The command will select a service automatically if only one option is available. For example, if some Magento
 version supports only one Elasticsearch version, the command will select it automatically. If there are multiple options,
 the command will ask you to select one.
 
@@ -47,9 +47,10 @@ Docker compose service configurations (Apache, Nginx, MySQL, etc.) are stored in
 directory, one file per service. These files contain `{{parameters}}` that are replaced with the actual values.
 
 Composition templates are stored in `/templates/vendor/**/composition/` directory. They describe which services can be
-used together, and default `{{parameter}}` values. You can override these values with the command options like
+used together and define the default `{{parameter}}` values. You can override these values with the command options like
 `--with-parameter=new_value`. For example, this way you can change the MySQL version or the web root directory.
-This is especially useful for automation when there is no need, and way to ask the user for the values or edit files manually.
+This is especially useful for automation when there is no need and no way to ask the user for the values interactively
+or manually edit composition files.
 
 As a result, your composition consists of the following files:
 - `docker-compose.yml` - the main composition file.
@@ -62,12 +63,22 @@ Every service may be configured for a specific platform. This is why there are, 
 
 The directory `/templates/vendor/**/dev-tools/` contains services that extend or modify the main composition. For example,
 `/templates/vendor/defaultvalue/dockerizer-templates/dev_tools/phpmyadmin.yaml` adds phpMyAdmin to your composition. This
-way, you can configure your own set of development tools specially for your compositions and services.
+way, you can configure your own set of development tools which is specific to your compositions and services.
 
 This is a production-like composition: `docker-compose -f docker-compose.yaml up -d`. It works better for CI/CD, for QA, etc.
 
 Running the same with development tools like xDebug and phpMyAdmin: `docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml up -d --force-recreate`.
 
+### IMPORTANT! ###
+
+Any application must be installed from inside the running container. At the same time, you need to have, for example,
+web root and logs directories to configure the composition. This is usually not an issue when you close some
+existing application from the repository. But what to do when you need to run `composer create-project` or
+another command to install your application or framework? Check [Install Symfony with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/Install-Symfony-with-Dockerizer)
+to find out how to do this.
+
 ### Required environment variables ###
 
-- `SSL_CERTIFICATES_DIR` in the `docker-compose.yaml` - the directory where SSL certificates are stored.
+- `DOCKERIZER_PROJECTS_ROOT_DIR`: The directory where projects are stored. Acts as a firewall to prevent commands from deleting files outside of this directory or system temp directory.
+- `DOCKERIZER_SSL_CERTIFICATES_DIR`: In the `docker-compose.yaml` - the directory where SSL certificates are stored.
+- `DOCKERIZER_TRAEFIK_SSL_CONFIGURATION_FILE` (`.env.local`): The path to the Traefik SSL configuration file. Configured automatically to `/home/$USER/misc/apps/traefik-reverse-proxy/traefik/configuration/certificates.toml` when you install Traefik (see `Configuring the tool` section on the [Wiki home page](https://github.com/DefaultValue/dockerizer_for_php/wiki)).
