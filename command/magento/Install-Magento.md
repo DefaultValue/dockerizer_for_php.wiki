@@ -4,10 +4,11 @@ Generate Docker composition from the selected template and install Magento
 
 ### Description ###
 
-The <info>%command.name%</info> command deploys clean Magento instance of the selected version.
-You can pass any additional options from [composition:build-from-template](https://github.com/DefaultValue/dockerizer_for_php/wiki/Build-composition-from-template) to this command.
+This command deploys clean Magento instance of the selected version.
+
 Magento will be configured to use Varnish and Elasticsearch if they are present in the composition.
-Magento will not be configured to use Redis!
+
+Magento will not be configured to use Redis! Need to implement this if possible.
 
 ## Usage ##
 
@@ -23,12 +24,27 @@ and works better for automation.
 Advanced usage with parameters:
 
 ```shell
-<info>php bin/dockerizer 2.4.4 -f \
+php bin/dockerizer 2.4.4 -f \
     --domains='my-magento-project.local www.my-magento-project.local' \
     --template=magento_2.4.4_nginx_varnish_apache \
     --required-services='php_8_1_apache,mariadb_10_4_persistent,elasticsearch_7_16_3' \
-    --optional-services='redis_6_2'</info>
+    --optional-services=redis_6_2 \
+    --with-environment=prod
 ```
+
+Note that Magento is running in the `production` mode, e.g. without dev tools. This is preferable for QA, CI/CD, etc.
+Developers should restart the composition in the `developer` mode to enable dev tools:
+
+```shell
+cd ./dockerizer/my-magento-project.local/
+docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml up -d --force-recreate
+```
+
+### Command arguments and options ###
+
+- `magento-version` (first argument): Magento version to install (`2.4.6`, `2.3.7-p3`, etc.)
+
+You can pass any additional options from [composition:build-from-template](https://github.com/DefaultValue/dockerizer_for_php/wiki/Build-composition-from-template) to this command.
 
 ### Supported software ###
 

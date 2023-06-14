@@ -17,6 +17,8 @@
 ***
 ### Magento ###
 * [magento:setup](https://github.com/DefaultValue/dockerizer_for_php/wiki/Install-Magento)
+* [magento:reinstall](https://github.com/DefaultValue/dockerizer_for_php/wiki/Reinstall-Magento)
+* [magento:test-module-install](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-modules-installation)
 * [magento:test-templates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-templates)
 * [magento:test-dockerfiles](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-DV-PHP-Dockerfies)
 ### Other ###
@@ -29,3 +31,6 @@
 * [Using AWS credentials with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/5.-Using-AWS-credentials-with-Dockerizer)
 * [Access management cheat-sheet](https://github.com/DefaultValue/dockerizer_for_php/wiki/6.-Access-management-cheat-sheet)
 * [FAQ](https://github.com/DefaultValue/dockerizer_for_php/wiki/7.-FAQ)
+
+
+Upgrade

@@ -13,7 +13,7 @@ Since the project must be initialized inside the running container, you must fir
 - Enter the PHP (or another container)
 - Create some empty directory
 - Run `composer:create-project` (or another relevant command to initialize your project)
-- Move files to the project root folder or other folder you need;
+- Move files to the project root directory or other directory you need;
 - Adjust web root and re-run composition if required.
 
 Below is an example of installing a Symfony web application.
@@ -24,7 +24,7 @@ mkdir symfony_demo
 cd ./symfony_demo/
 
 # We need a running environment to initialize the project. Let's create it with Dockerizer!
-# Apache logs are stored to the `<project_root>/var/log/` folder inside the container.
+# Apache logs are stored to the `<project_root>/var/log/` directory inside the container.
 # Web root for symfony app is `<project_root>/public/`. Check you app or framework documentation for details.
 mkdir -p ./var/log/ ./public/
 php ${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer \
@@ -46,7 +46,7 @@ docker exec -it symfony-demo.local-prod bash
 # I prefer the second option. It is more complex but is much, much safer for a number of reasons.
 # Thus, let's install the app to the `/var/www/html/my_project_directory` directory.
 composer create-project symfony/skeleton:"6.1.*" my_project_directory
-# Move files to the project root folder or other folder you need...
+# Move files to the project root directory or other directory you need...
 cp -r ./my_project_directory/var/ ./
 rm -rf ./my_project_directory/var/
 mv -f ./my_project_directory/* ./

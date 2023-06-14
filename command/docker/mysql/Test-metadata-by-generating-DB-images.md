@@ -7,6 +7,8 @@ Test [docker:mysql:generate-metadata](https://github.com/DefaultValue/dockerizer
 Test the script that generates DB metadata files by running various containers, generating metadata and reconstructing those DBs.
 This command will test everything locally without interacting with AWS S3 or pushing image to a registry.
 
+Command log file: `var/log/docker_mysql_test_metadata.log`
+
 ### Usage ###
 
 Example usage:

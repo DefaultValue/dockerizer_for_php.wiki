@@ -6,7 +6,22 @@ Build a Docker composition from a template that describes the composition servic
 
 ### Usage ###
 
-Example usage:
+Generate composition files in the current directory:
+
+```shell
+php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template
+```
+
+You will be asked to choose a template (see `How it works`) and enter the required parameters in the interactive mode.
+If current directory contains a `composer.json` file, then the command will suggest suitable templates for the project.
+Suitable templates are listed above the list of all available templates if available.
+
+The result is stored to: `<current_directory>/.dockerizer/awesome-project.com-prod/`. Use `--with-environment` option
+to generate and share environment-specific compositions for your project.
+
+In the nearest version, templates will be extracted into the separate repository. You'll be able to add and manager your own templates.
+
+Advanced usage with parameters:
 
 ```shell
 php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template \
@@ -19,11 +34,6 @@ php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-templat
     --with-mysql_random_password='q1w2E#R$' \
     -n
 ```
-
-The result is stored to: `<current_directory>/.dockerizer/awesome-project.com-prod/`. Use `--with-environment` option
-to generate and share environment-specific compositions for your project.
-
-In the nearest version, templates will be extracted into the separate repository. You'll be able to add and manager your own templates.
 
 ### Command options ###
 
