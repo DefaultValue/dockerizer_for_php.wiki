@@ -27,7 +27,7 @@ cd ./symfony_demo/
 # Apache logs are stored to the `<project_root>/var/log/` directory inside the container.
 # Web root for symfony app is `<project_root>/public/`. Check you app or framework documentation for details.
 mkdir -p ./var/log/ ./public/
-php ${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer \
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" \
     composition:build-from-template \
     --template='generic_php_apache_app' \
     --required-services='php_8_1_apache' \

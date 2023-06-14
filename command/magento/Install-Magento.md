@@ -24,7 +24,7 @@ and works better for automation.
 Advanced usage with parameters:
 
 ```shell
-php bin/dockerizer 2.4.4 -f \
+php bin/dockerizer magento:setup 2.4.4 -f \
     --domains='my-magento-project.local www.my-magento-project.local' \
     --template=magento_2.4.4_nginx_varnish_apache \
     --required-services='php_8_1_apache,mariadb_10_4_persistent,elasticsearch_7_16_3' \

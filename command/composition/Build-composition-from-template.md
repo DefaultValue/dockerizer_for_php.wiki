@@ -98,6 +98,7 @@ files you need to use:
 services:
   php:
     build:
+      context: .
       dockerfile: ./dockerfiles/php/Dockerfile-production
 ```
 
