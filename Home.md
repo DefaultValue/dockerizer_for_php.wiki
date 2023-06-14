@@ -1,14 +1,14 @@
-# Welcome to the Dockerizer wiki! #
+# Welcome to the Dockerizer Wiki! #
 
 This tool helps quickly generate Docker compositions for your projects. It can do exciting things like importing MySQL
 dumps or generating MySQL Docker images from database dumps and metadata. Started as a project to help with Magento
-& PHP development, it transforms into the language-agnostic docker compose helper tool.
+& PHP development, it transforms into the language-agnostic Docker compose helper tool.
 
 Unlike other tools, the main idea of the Dockerizer tool is transforming application system requirements into
 `docker-compose.yaml` files. Developers have only a limited set of available preconfigured services for every
 application. This makes generating and sharing correct development environments much easier without paying for cloud solutions.
 
-We also know that developers may have multiple projects or they work on updating the app on the development server
+We also know that developers may have multiple projects, or they work on updating the app on the development server
 while production has different software versions. You can easily generate a few sets of configurations that are managed
 independently.
 
@@ -52,6 +52,9 @@ Visit [Traefik Dashboard](http://traefik.docker.local/dashboard/) to ensure that
 5. Optionally, make the file `/etc/hosts` writable by your user: `sudo setfacl -m "${USER}":rw /etc/hosts`. This will allow the tool to add domains to it without a need to enter password. Do this at your own responsibility.
 
 Tell us if you think there should be installation command to make this process easier.
+
+Use [Ubuntu post-installation scripts](https://github.com/DefaultValue/ubuntu_post_install_scripts) to install a full
+set of PHP development tools including Dockerizer!
 
 # Generating Docker compositions #
 

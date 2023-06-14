@@ -22,6 +22,8 @@
 * [magento:test-templates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-templates)
 * [magento:test-dockerfiles](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-DV-PHP-Dockerfies)
 ***
+### Maintenance ###
+* [maintenance:traefik:cleanup-certificates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Cleanup-unused-SSL-certificates)
 ### Other ###
 * [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wiki/Bash-aliases)
 * [Install Symfony with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/Install-Symfony-with-Dockerizer)
