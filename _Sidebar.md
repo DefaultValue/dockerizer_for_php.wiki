@@ -1,4 +1,3 @@
-### Home ###
 * [Home](https://github.com/DefaultValue/dockerizer_for_php/wiki)
 ***
 ### Docker compositions ###

@@ -122,6 +122,9 @@ existing application from the repository. But what to do when you need to run `c
 another command to install your application or framework? Check [Install Symfony with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/Install-Symfony-with-Dockerizer)
 to find out how to do this.
 
+See [Running-apps-with-existing-Docker-compositions](https://github.com/DefaultValue/dockerizer_for_php/wiki/Running-apps-with-existing-Docker-compositions)
+to learn how to run your existing Dockerized applications.
+
 ### Required environment variables ###
 
 - `DOCKERIZER_PROJECTS_ROOT_DIR`: The directory where projects are stored. Acts as a firewall to prevent commands from deleting files outside of this directory or system temp directory.
