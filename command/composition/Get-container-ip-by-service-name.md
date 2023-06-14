@@ -7,7 +7,7 @@ Get Docker container IP by service name in the `docker-compose*.yaml`.
 ### Usage ###
 
 ```shell
-php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:get-container-ip varnish
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" composition:get-container-ip varnish
 ```
 
 CAUTION!

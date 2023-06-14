@@ -21,8 +21,10 @@
 * [magento:test-module-install](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-modules-installation)
 * [magento:test-templates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-templates)
 * [magento:test-dockerfiles](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-DV-PHP-Dockerfies)
+***
 ### Other ###
 * [Install Symfony with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/Install-Symfony-with-Dockerizer)
+* [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wiki/Bash-aliases)
 ### MySQL database images ###
 * [Building MySQL images with DB: how it works](https://github.com/DefaultValue/dockerizer_for_php/wiki/1.-Building-MySQL-images-with-DB)
 * [Configure AWS Lambda](https://github.com/DefaultValue/dockerizer_for_php/wiki/2.-Configure-AWS-Lambda)
@@ -31,6 +33,6 @@
 * [Using AWS credentials with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/5.-Using-AWS-credentials-with-Dockerizer)
 * [Access management cheat-sheet](https://github.com/DefaultValue/dockerizer_for_php/wiki/6.-Access-management-cheat-sheet)
 * [FAQ](https://github.com/DefaultValue/dockerizer_for_php/wiki/7.-FAQ)
-
-
-Upgrade
+***
+### Upgrade ###
+# [Upgrade from Dockerizer 3.1 to 3.2](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upgrade-from-Dockerizer-3-1-to-3-2)

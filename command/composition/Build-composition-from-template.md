@@ -9,7 +9,7 @@ Build a Docker composition from a template that describes the composition servic
 Generate composition files in the current directory:
 
 ```shell
-php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}bin/dockerizer" composition:build-from-template
 ```
 
 You will be asked to choose a template (see `How it works`) and enter the required parameters in the interactive mode.
@@ -24,7 +24,7 @@ In the nearest version, templates will be extracted into the separate repository
 Advanced usage with parameters:
 
 ```shell
-php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template \
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" composition:build-from-template \
     --template=magento_2.4.6_nginx_varnish_apache \
     --domains='awesome-project.com www.awesome-project.com' \
     --required-services='php_8_2_apache,mariadb_10_6_persistent' \
@@ -63,8 +63,8 @@ This is especially useful for automation when there is no need and no way to ask
 or manually edit composition files.
 
 As a result, your composition consists of the following files:
-- `docker-compose.yml` - the main composition file.
-- `docker-compose-dev-tools.yml` - composition file with development tools.
+- `docker-compose.yaml` - the main composition file.
+- `docker-compose-dev-tools.yaml` - composition file with development tools.
 - All files mounted to the container. For example, Apache service mounts a virtual host file (see `/templates/vendor/defaultvalue/dockerizer-templates/service/php/apache/virtual-host.conf`), or Varnish mounts a VCL file.
 
 Every service may be configured for a specific platform. This is why there are, for example:
@@ -78,6 +78,40 @@ way, you can configure your own set of development tools which is specific to yo
 This is a production-like composition: `docker-compose -f docker-compose.yaml up -d`. It works better for CI/CD, for QA, etc.
 
 Running the same with development tools like xDebug and phpMyAdmin: `docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml up -d --force-recreate`.
+
+If the SSL certificate is not valid in Chrome/Firefox when you first run the app URL then run the following command
+and restart the browser:
+
+```shell
+mkcert -install
+```
+
+### Using custom Dockerfiles ###
+
+You may need to use custom Dockerfiles with additional packages or configurations.  You can, for example,
+change the desired `docker-compose*.yaml` file and add the `build` section to the service configuration.
+
+Note that project files are located higher in the directory tree. This is why for containers working with the project
+files you need to use:
+
+```yaml
+services:
+  php:
+    build:
+      dockerfile: ./dockerfiles/php/Dockerfile-production
+```
+
+Remember that adding a custom PHP Dockerfile based on the `defaultvalue/php:{{php_version}}-production` image to
+your `docker-compose.yaml` most likely means that you also need to change the `docker-compose-dev-tools.yaml`
+and use `Dockerfile-development` based on `defaultvalue/php:{{php_version}}-development`.
+
+### Further working with containers ###
+
+Any operation like running Composer, PHP scripts or Magento commands, etc. MUST be performed only inside the container.
+In the same way, you must use MySQL client or `mysqldump` inside the MySQL container.
+
+See an article about [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wiki/Bash-aliases) that will make
+your development easier and bring fun to it!
 
 ### IMPORTANT! ###
 

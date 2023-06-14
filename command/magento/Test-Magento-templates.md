@@ -46,7 +46,7 @@ tips and tricks:
 **Tip 1**: Use a shared folder for Composer packages. This will save a lot of time on the first run and even more time
 on the subsequent runs.
 
-Uncomment `- ${HOME}/misc/apps/composer_package_cache:/home/docker/.composer/cache` in the following files:
+Uncomment `- ${HOME}/composer_package_cache:/home/docker/.composer/cache` in the following files:
 - `/templates/vendor/defaultvalue/dockerizer-templates/service/php/dv_php_apache.yaml`
 - `/templates/vendor/defaultvalue/dockerizer-templates/service/php/dv_php_apache_unsecure.yaml`
 

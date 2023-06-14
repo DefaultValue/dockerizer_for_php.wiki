@@ -7,7 +7,7 @@ Get Docker container name by service name in the `docker-compose*.yaml`.
 ### Usage ###
 
 ```shell
-php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:get-container-name mysql
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" composition:get-container-name mysql
 ```
 
 This is especially useful for Bash aliases when many compositions have a `php` or `mysql` service, but you need to get a

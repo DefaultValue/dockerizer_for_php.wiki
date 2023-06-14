@@ -40,7 +40,7 @@ Restart your shell or run `source ~/.bashrc` (or another command for your shell)
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"
 mkdir ./traefik-reverse-proxy/
 cd ./traefik-reverse-proxy/
-php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template --template=traefik
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" composition:build-from-template --template=traefik
 mv ./.dockerizer/reverse-proxy/* ./
 rm -rf ./.dockerizer/
 # Configure DOCKERIZER_TRAEFIK_SSL_CONFIGURATION_FILE
@@ -56,7 +56,7 @@ Tell us if you think there should be installation command to make this process e
 # Generating Docker compositions #
 
 ```shell
-php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-template \
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" composition:build-from-template \
     --domains='my-awesome-project.com www.my-awesome-project.com' \
     --template=magento_2.4.5_nginx_varnish_apache \
     --required-services=mariadb_10_4_persistent \
@@ -64,18 +64,23 @@ php ~/misc/apps/dockerizer_for_php/bin/dockerizer composition:build-from-templat
 ```
 
 This command will:
-- Generate `docker-compose.yaml` file in the `./.dockierizer/my-awesome-project.com-prod/` directory (use the `--with-environment=xxx` option to change the environment name and directory name suffix).
+- Generate `docker-compose.yaml` file in the directory `./.dockierizer/my-awesome-project.com-prod/` (use the `--with-environment=xxx` option to change the environment name and directory name suffix).
 - Copy and modify Docker service configuration files: virtual host configurations, Varnish VCL file, MySQL configuration, etc.
 - Create a `docker-compose-dev-tools.yaml` in the same directory that extends the default file and adds tools like phpMyAdmin, MailHog, etc.
-- Generates self-signed SSL certificate for development (thanks to [mkcert](https://github.com/FiloSottile/mkcert))
-- Modifies the `/etc/hosts` file.
-- Populates [Traefik reverse-proxy](https://traefik.io/) configuration file with the certificate information. We use it so that you don't have to worry about container ports and IPs.
+- Generate self-signed SSL certificate for development (thanks to [mkcert](https://github.com/FiloSottile/mkcert))
+- Modify the `/etc/hosts` file.
+- Populate [Traefik reverse-proxy](https://traefik.io/) configuration file with the certificate information. We use it so that you don't have to worry about container ports and IPs.
 
 After running this single command, you're ready to run the Docker composition that serves your app, or you can modify the generated files to fit your needs.
 
 See full description here: [composition:build-from-template](https://github.com/DefaultValue/dockerizer_for_php/wiki/Build-composition-from-template)
 
 # Dockerizer limitations #
+
+For now, we support only the following images:
+- [mysql](https://hub.docker.com/_/mysql)
+- [mariadb](https://hub.docker.com/_/mariadb)
+- [bitnami/mariadb](https://hub.docker.com/r/bitnami/mariadb)
 
 1. MySQL password must not contain single quotes (`'`), double quotes (`"`), or backslash (``\``). Unfortunately, entrypoint scripts in different MySQL images use password environment variable in a different way. It is almost impossible to make it work with all of them. Thus, we decided to limit the password to a string without quotes. Other special characters are allowed.
 2. Remember that `$` character in the MySQL password becomes `$$` in the YAML files. Thus, `$$$` becomes `$$$$$$` in your `docker-compose*.yaml` files. This is a specifics of the YAML format.

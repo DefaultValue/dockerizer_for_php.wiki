@@ -36,7 +36,7 @@ Note that Magento is running in the `production` mode, e.g. without dev tools. T
 Developers should restart the composition in the `developer` mode to enable dev tools:
 
 ```shell
-cd ./dockerizer/my-magento-project.local/
+cd ./.dockerizer/my-magento-project.local-prod/
 docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml up -d --force-recreate
 ```
 
@@ -83,10 +83,30 @@ php bin/magento setup:install --admin-firstname='Magento' --admin-lastname='Admi
     --currency=USD --timezone=America/Chicago --cleanup-database
 ```
 
-Parameters `--elasticsearch-host` and `--search-engine` are added depending on the selected services and Magento version.
+You will get:
+- All website-related files stored to `${DOCKERIZER_PROJECTS_ROOT_DIR}<domain>/`
+- Docker composition up and running (without dev tools)
+- `docker-compose` files and mounted files in the `./.dockerizer/my-magento-project.local/` directory of the project
+- Magento 2 installed without Sample Data (can be installed from inside the container if needed). Web root and respective configurations are set to the `./pub/` folder
+- Self-signed SSL certificate (thanks to [mkcert](https://github.com/FiloSottile/mkcert))
+- Traefik reverse-proxy automatically configured to serve this container and handle SSL certificate
+- Domain(s) added to your `/etc/hosts` if not there yet (this is why you may want to grant write permission on the `/etc/hosts`)
+- Admin Panel path is displayed after installing Magento
+- Admin Panel login/password are: `development`/`q1w2e3r4` (custom passwords will be added soon). We recommend changing it to the more strict one.
+- Magento is configured to use Varnish and Elasticsearch. Redis is not configured automatically!
 
-Admin password is always `q1w2e3r4` for easier local Magento testing. We recommend changing it to the more strict one.
-Later we plan to have a random admin password by default. DB password is generated randomly.
+If the SSL certificate is not valid in Chrome/Firefox when you first run the app URL then run the following command
+and restart the browser:
+
+```shell
+mkcert -install
+```
+
+By default, two `docker-compose` files are generated:
+- `docker-compose.yaml`: basic configuration that reflects production environment and can be used in the build environment
+- `docker-compose-prod.yaml`: development settings and tools for production environment (another PHP container with xDebug, phpMyAdmin, etc.)
+
+Parameters `--elasticsearch-host` and `--search-engine` are added depending on the selected services and Magento version.
 
 Post-installation configurations are:
 - `catalog/search/elasticsearch{$elasticsearchMajorVersion}_server_hostname"`: `elasticsearch` (Magento < 2.4.0)
@@ -106,6 +126,14 @@ Post-installation configurations are:
 
 Additionally, `setup:config:set --http-cache-hosts=` is set to configure `app/etc/env.php` with Varnish host and port:
 `varnish-cache:80` or `varnish-cache:6081` (Varnish 4 only).
+
+### Further working with containers ###
+
+Any operation like running Composer, PHP scripts or Magento commands, etc. MUST be performed only inside the container.
+In the same way, you must use MySQL client or `mysqldump` inside the MySQL container.
+
+See an article about [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wiki/Bash-aliases) that will make
+your development easier and bring fun to it!
 
 ### Required environment variables ###
 
