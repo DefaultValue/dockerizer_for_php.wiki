@@ -10,7 +10,7 @@ System requirements:
 Update your `~/.bash_aliases` (for example, run `subl ~/.bash_aliases`) or another respective file to contain
 the following environment variables (change paths if needed):
 
-```shell
+```bash
 export DOCKERIZER_PROJECTS_ROOT_DIR=${HOME}/misc/apps/
 export DOCKERIZER_SSL_CERTIFICATES_DIR=${HOME}/misc/certs/
 # Deprecated. Keeping this for compatibility with old Docker composition. Will be removed in the 3.3 version
@@ -23,7 +23,7 @@ Run `source ~/.bashrc` in all opened terminal windows to apply changes. Alternat
 
 ### 2. Upgrade Dockerizer ###
 
-```shell
+```bash
 # Navigate to the Dockerizer directory
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/
 # Use `git checkout 3.2` if you don't want to upgrade to the latest version
@@ -37,7 +37,7 @@ composer install
 Shared MySQL containers are deprecated since v3 release. Now we're completely removing them. **Dump all databases that
 you still need before proceeding.**
 
-```shell
+```bash
 # Shutdown deprecated containers
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"docker_infrastructure/local_infrastructure/
 docker-compose down --volumes
@@ -83,7 +83,7 @@ related to databases. Remember that future upgrade will anyway require you to up
 **We recommend to generate compositions once again with the new version of Dockerizer.** This is safer and easier.
 You can also generate a new composition alongside the old one and compare them to know the difference.
 
-```shell
+```bash
 # 1. Navigate to your project root
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"<project_directory>/
 # 2. Dump database if you need. Do not to this inside the composition directory! It will be removed later.
