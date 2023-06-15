@@ -5,7 +5,11 @@ System requirements:
 - PHP extensions: json, pcntl, pdo, pdo_mysql, posix, simplexml, fileinfo, zip
 - Docker. Tested with Docker version 20.10.21. Docker Desktop is not supported (network mode `host` required)
 
-### 1. Update shell environment ###
+### 1. Upgrade OS software if needed ###
+
+See `Appendix A: Software upgrade script`
+
+### 2. Update shell environment ###
 
 Update your `~/.bash_aliases` (for example, run `subl ~/.bash_aliases`) or another respective file to contain
 the following environment variables (change paths if needed):
@@ -23,7 +27,7 @@ Update you [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wik
 
 Run `source ~/.bashrc` in all opened terminal windows to apply changes. Alternatively, you can restart your computer.
 
-### 2. Upgrade Dockerizer ###
+### 3. Upgrade Dockerizer ###
 
 ```shell
 # Navigate to the Dockerizer directory
@@ -34,7 +38,7 @@ git pull origin master
 composer install
 ```
 
-### 3. Shut down deprecated infrastructure composition ###
+### 4. Shut down deprecated infrastructure composition ###
 
 Shared MySQL containers are deprecated since the Dockerizer 3 release. Now we're completely removing them.
 **Dump all databases that you still need before proceeding.**
@@ -67,7 +71,7 @@ subl "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/.env.local
 rm -rf "${DOCKERIZER_PROJECTS_ROOT_DIR}"docker_infrastructure/
 ```
 
-### Optional: update all Docker images ###
+### 5. Update all Docker images (optional) ###
 
 We highly recommend updating all images to the latest versions. The easiest way to do this is to shut down all compositions
 and run `docker image prune -a` command. This will remove all unused (and thus just all) images. Fresh images will be
@@ -92,29 +96,30 @@ cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"<project_directory>/
 # Single quotes in bash are escaped as '"'"' (single-double-single-double-single)
 docker exec <container> mysqldump -u<user> -p<password> <database> --routines --events --triggers --no-tablespaces --insert-ignore --skip-lock-tables | sed 's/DEFINER=[^*]*\*/\*/g' | gzip > dump.sql.gz
 # 3. Stop existing composition and remove volumes
-cd ./dockerizer/<composition_directory>/
+cd ./.dockerizer/<composition_directory>/
 docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml down --volumes
 # 4. Generate new composition with the new version of Dockerizer from the project root
 # Remember to add `--with-environment=<env>` option not to overwrite the default `prod` composition.
-cd ./../../
-php "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/bin/dockerizer composition:build-from-template --with-environment=<env> -f
-# 5. Ensure all customizations (if any) are present in the new composition. These can be additional services, custom Dockerfiles, etc.
-# 6. Enter the correct MySQL DB name, user, and password for MySQL and PHPMyAdmin services.
 # Remember that single quotes (`'`), double quotes (`"`), and backslash (`\`) in the password are not supported!
-# Replace `$` with `$$` in the YAML files.
-cd ./dockerizer/<composition_directory>/
-subl ./../../app/etc/env.php docker-compose.yaml docker-compose-dev-tools.yaml
-# 7. Start the composition and ensure it works as expected
+cd ./../../
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/bin/dockerizer composition:build-from-template -f \
+    --with-mysql_database=<database> \
+    --with-mysql_user=<user> \
+    --with-mysql_random_password='<password>' \
+    --with-environment=<env>
+# 5. Ensure all customizations (if any) are present in the new composition. These can be additional services, custom Dockerfiles, etc.
+# 6. Start the composition and ensure it works as expected
+cd ./.dockerizer/<composition_directory>/
 docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml up -d --force-recreate
 # Check MySQL logs and ensure that DB and user were created
 docker logs <container> | grep 'Entrypoint'
-docker exec -it <container> mysql -u<user> -p
-# 8. Import database
+docker exec -it <container> mysql -u<user> -p <database>
+# 7. Import database
 cd ./../../
 php "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/bin/dockerizer docker:mysql:import-db dump.sql.gz -c <container> -f
 ```
 
-*Tip for Magento developers.* We strongly recommend using `--with-environment=<env>` and keeping its value the same
+**Pro advice.** We strongly recommend using `--with-environment=<env>` and keeping its value the same
 as `env.*.php` file name. We will add a new command to run the instance locally quickly. To do that, we need
 the environment name to match the file name. This will allow us to run the instance with a single command
 without any questions to the user.
@@ -164,3 +169,97 @@ services:
           - www.example.local
 ```
 And remove `extra_hosts` directives except this one: `host.docker.internal:host-gateway` (used for xDebug).
+
+# Appendix A: Software upgrade script #
+
+```shell
+#!/bin/bash
+set -e
+
+sudo apt purge php* -y
+sudo rm -rf /etc/php/ || true
+sudo apt purge nodejs -y
+
+sudo apt update
+sudo apt upgrade -y
+sudo apt autoremove -y
+
+# Allow Dockerizer to write to `/etc/hosts` without asking for password
+# This is unsafe, but better than keeping the root password in a plain text file
+sudo setfacl -m "${USER}":rw /etc/hosts
+
+# === Upgrade NodeJS ===
+curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -
+sudo apt update
+sudo apt install nodejs -y
+
+# === Upgrade to PHP 8.1. Replace with 8.2 if need. ===
+sudo apt purge php* -y
+sudo rm -rf /etc/php/ || true
+sudo apt install \
+    php8.1-bz2 \
+    php8.1-cli \
+    php8.1-common \
+    php8.1-curl \
+    php8.1-intl \
+    php8.1-mbstring \
+    php8.1-mysql \
+    php8.1-opcache \
+    php8.1-readline \
+    php8.1-ssh2 \
+    php8.1-xml \
+    php8.1-xdebug \
+    php8.1-zip \
+    --no-install-recommends -y
+sudo apt remove composer -y
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+php composer-setup.php
+php -r "unlink('composer-setup.php');"
+sudo mv composer.phar /usr/bin/composer
+
+   printf "\n>>> Creating ini files for the development environment >>>\n"
+IniDirs='/etc/php/*/*/conf.d/'
+for IniDir in ${IniDirs};
+do
+    printf 'Creating %s999-custom-config.ini\n' "${IniDir}"
+    sudo rm -f "${IniDir}"999-custom-config.ini || true
+    printf 'error_reporting=E_ALL & ~E_DEPRECATED
+display_errors=On
+display_startup_errors=On
+ignore_repeated_errors=On
+cgi.fix_pathinfo=1
+max_execution_time=3600
+session.gc_maxlifetime=84600
+
+opcache.enable=1
+opcache.validate_timestamps=1
+opcache.revalidate_freq=1
+opcache.max_wasted_percentage=10
+opcache.memory_consumption=256
+opcache.max_accelerated_files=20000
+
+xdebug.mode=debug
+xdebug.remote_handler=dbgp
+xdebug.discover_client_host=0
+xdebug.show_error_trace=1
+xdebug.start_with_request=yes
+xdebug.max_nesting_level=256
+xdebug.log_level=0\n' | sudo tee "${IniDir}"999-custom-config.ini > /dev/null
+done
+
+IniDirs=/etc/php/*/cli/conf.d/
+for IniDir in ${IniDirs};
+do
+echo "memory_limit=2G
+" | sudo tee -a ${IniDir}999-custom-config.ini >> /dev/null
+done
+
+# === Upgrade Magento Coding Standard toolset ===
+cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"magento-coding-standard/
+git config core.fileMode false
+git reset --hard HEAD
+git checkout master
+git pull origin master --no-rebase
+composer install
+npm install
+```
