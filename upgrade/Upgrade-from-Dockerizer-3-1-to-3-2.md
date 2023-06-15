@@ -19,6 +19,8 @@ export SSL_CERTIFICATES_DIR=$DOCKERIZER_SSL_CERTIFICATES_DIR
 
 Remove old variable `PROJECTS_ROOT_DIR`.
 
+Update you [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wiki/Bash-aliases).
+
 Run `source ~/.bashrc` in all opened terminal windows to apply changes. Alternatively, you can restart your computer.
 
 ### 2. Upgrade Dockerizer ###
@@ -34,8 +36,8 @@ composer install
 
 ### 3. Shut down deprecated infrastructure composition ###
 
-Shared MySQL containers are deprecated since v3 release. Now we're completely removing them. **Dump all databases that
-you still need before proceeding.**
+Shared MySQL containers are deprecated since the Dockerizer 3 release. Now we're completely removing them.
+**Dump all databases that you still need before proceeding.**
 
 ```shell
 # Shutdown deprecated containers
@@ -46,7 +48,7 @@ docker-compose down --volumes
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"
 mkdir ./traefik-reverse-proxy/
 cd ./traefik-reverse-proxy/
-php "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/bin/dockerizer composition:build-from-template --template=traefik
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" composition:build-from-template --template=traefik
 mv ./.dockerizer/reverse-proxy/* ./
 rm -rf ./.dockerizer/
 docker-compose up -d
@@ -86,7 +88,7 @@ You can also generate a new composition alongside the old one and compare them t
 ```shell
 # 1. Navigate to your project root
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"<project_directory>/
-# 2. Dump database if you need. Do not to this inside the composition directory! It will be removed later.
+# 2. Dump the database if you need. Don't do this inside the composition directory! It will be removed later.
 # Single quotes in bash are escaped as '"'"' (single-double-single-double-single)
 docker exec <container> mysqldump -u<user> -p<password> <database> --routines --events --triggers --no-tablespaces --insert-ignore --skip-lock-tables | sed 's/DEFINER=[^*]*\*/\*/g' | gzip > dump.sql.gz
 # 3. Stop existing composition and remove volumes
@@ -97,8 +99,8 @@ docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml down --vo
 cd ./../../
 php "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/bin/dockerizer composition:build-from-template --with-environment=<env> -f
 # 5. Ensure all customizations (if any) are present in the new composition. These can be additional services, custom Dockerfiles, etc.
-# 6. Enter correct MySQL DB name, user and password for MySQL and PHPMyAdmin services.
-# Remember that single  quotes (`'`), double quotes (`"`) and backslash (`\`) in the password are not supported!
+# 6. Enter the correct MySQL DB name, user, and password for MySQL and PHPMyAdmin services.
+# Remember that single quotes (`'`), double quotes (`"`), and backslash (`\`) in the password are not supported!
 # Replace `$` with `$$` in the YAML files.
 cd ./dockerizer/<composition_directory>/
 subl ./../../app/etc/env.php docker-compose.yaml docker-compose-dev-tools.yaml
@@ -113,8 +115,9 @@ php "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/bin/dockerizer docker:my
 ```
 
 *Tip for Magento developers.* We strongly recommend using `--with-environment=<env>` and keeping its value the same
-as `env.*.php` file name. We're going to add a new command to quickly run the instance locally. To do that, we need
-the environment name match the file name. This will allow to run the instance with a single command without any prompts.
+as `env.*.php` file name. We will add a new command to run the instance locally quickly. To do that, we need
+the environment name to match the file name. This will allow us to run the instance with a single command
+without any questions to the user.
 
 ### Another approach: Update existing compositions ###
 

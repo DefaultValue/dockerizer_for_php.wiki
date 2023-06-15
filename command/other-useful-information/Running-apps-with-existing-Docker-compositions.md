@@ -26,7 +26,7 @@ command to get the container IP.
 A lot depends on how the composition is configured. For example, it can also use ports `80` and `443`. In this case,
 choose one of the following options:
 
-1. Remove port binds from your composition and add `<contaner_ip> <domains_list>` instead of `127.0.0.1 <domains_list>` to the `/etc/hosts` file.
+1. Remove port binds from your composition and add `<contaner_ip> <domains_list>` (not `127.0.0.1 <domains_list>`!) to the `/etc/hosts` file.
 2. Remove port binds from your composition and can connect it to Traefik by adding the following labels to the container:
 
 ```yaml

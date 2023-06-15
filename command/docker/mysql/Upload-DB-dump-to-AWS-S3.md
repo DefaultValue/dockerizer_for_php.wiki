@@ -4,8 +4,8 @@ Upload database dump and metadata file to AWS S3.
 
 ### Description ###
 
-This command requires a Docker container name to create a MySQL metadata file. A metadata file is later used to run similar
-DB container, import dump, commit and push the image to the registry.
+This command requires a Docker container name to create a MySQL metadata file. A metadata file is later used to run
+similar DB container, import dump, commit and push the image to the registry.
 
 ### Usage ###
 
@@ -53,6 +53,31 @@ don't need to ask for the bucket name every time.
 
 In the extended example above, we can set `DOCKERIZER_AWS_S3_BUCKET_PREFIX=default-value-php-dept-` and skip passing the
 `-b` option. In such a case, the bucket name will be `default-value-php-dept-acme` by the convention described above.
+
+### Metadata file structure ###
+
+Example metadata file:
+
+```json
+{
+    "vendor_image": "mysql:8.0.33",
+    "environment": [
+        "MYSQL_RANDOM_ROOT_PASSWORD=1",
+        "MYSQL_DATABASE=project_db",
+        "MYSQL_USER=project_user",
+        "MYSQL_PASSWORD=q1w2e3r4",
+        "affinity:container==somehashgoeshere",
+        "PATH=\/usr\/local\/sbin:\/usr\/local\/bin:\/usr\/sbin:\/usr\/bin:\/sbin:\/bin",
+        "GOSU_VERSION=1.16",
+        "MYSQL_MAJOR=8.0",
+        "MYSQL_VERSION=8.0.33-1.el8",
+        "MYSQL_SHELL_VERSION=8.0.33-1.el8"
+    ],
+    "my_cnf_mount_destination": "\/etc\/mysql\/conf.d\/zzz-my.cnf",
+    "my_cnf": "[mysqld]\ndatadir=\/var\/lib\/mysql_datadir\n#datadir=\/var\/lib\/mysql_datadir\/\nwait_timeout=28800\nmax_allowed_packet=128M\ninnodb_log_file_size=128M\ninnodb_buffer_pool_size=1G\nlog_bin_trust_function_creators=1\n\n[mysql]\nauto-rehash",
+    "target_image": "registry.example.com\/namespace\/project\/database-prod"
+}
+```
 
 ### Executes other commands ###
 

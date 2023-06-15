@@ -85,5 +85,5 @@ For now, we support only the following images:
 - [mariadb](https://hub.docker.com/_/mariadb)
 - [bitnami/mariadb](https://hub.docker.com/r/bitnami/mariadb)
 
-1. MySQL password must not contain single quotes (`'`), double quotes (`"`), or backslash (``\``). Unfortunately, entrypoint scripts in different MySQL images use password environment variable in a different way. It is almost impossible to make it work with all of them. Thus, we decided to limit the password to a string without quotes. Other special characters are allowed.
-2. Remember that `$` character in the MySQL password becomes `$$` in the YAML files. Thus, `$$$` becomes `$$$$$$` in your `docker-compose*.yaml` files. This is a specifics of the YAML format.
+1. MySQL password must not contain single quotes (`'`), double quotes (`"`), or backslash (``\``). Unfortunately, entrypoint scripts in different MySQL images use password environment variable differently. It is almost impossible to make it work with all of them. Thus, we decided to limit the password to a string without quotes. Other special characters are allowed.
+2. Remember that `$` character in the MySQL password becomes `$$` in the YAML files. Thus, `$$$` becomes `$$$$$$` in your `docker-compose*.yaml` files. This is specifics of the YAML format.

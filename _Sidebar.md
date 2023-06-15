@@ -23,10 +23,12 @@
 ***
 ### Maintenance ###
 * [maintenance:traefik:cleanup-certificates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Cleanup-unused-SSL-certificates)
+***
 ### Other ###
 * [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wiki/Bash-aliases)
 * [Install Symfony with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/Install-Symfony-with-Dockerizer)
 * [Running-apps-with-existing-Docker-compositions](https://github.com/DefaultValue/dockerizer_for_php/wiki/Running-apps-with-existing-Docker-compositions)
+***
 ### MySQL database images ###
 * [Building MySQL images with DB: how it works](https://github.com/DefaultValue/dockerizer_for_php/wiki/1.-Building-MySQL-images-with-DB)
 * [Configure AWS Lambda](https://github.com/DefaultValue/dockerizer_for_php/wiki/2.-Configure-AWS-Lambda)
