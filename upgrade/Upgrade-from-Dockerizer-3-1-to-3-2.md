@@ -21,9 +21,9 @@ export DOCKERIZER_SSL_CERTIFICATES_DIR=${HOME}/misc/certs/
 export SSL_CERTIFICATES_DIR=$DOCKERIZER_SSL_CERTIFICATES_DIR
 ```
 
-Remove old variable `PROJECTS_ROOT_DIR`.
+Remove the old variable `PROJECTS_ROOT_DIR`.
 
-Update you [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wiki/Bash-aliases).
+It is better to review and update all [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wiki/Bash-aliases).
 
 Run `source ~/.bashrc` in all opened terminal windows to apply changes. Alternatively, you can restart your computer.
 
@@ -32,16 +32,27 @@ Run `source ~/.bashrc` in all opened terminal windows to apply changes. Alternat
 ```shell
 # Navigate to the Dockerizer directory
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/
-# Use `git checkout 3.2` if you don't want to upgrade to the latest version
-git pull origin master
+git reset --hard HEAD
+git checkout master
+git pull origin master --no-rebase
 # You can upgrade PHP based on https://github.com/DefaultValue/ubuntu_post_install_scripts/
 composer install
 ```
 
 ### 4. Shut down deprecated infrastructure composition ###
 
-Shared MySQL containers are deprecated since the Dockerizer 3 release. Now we're completely removing them.
-**Dump all databases that you still need before proceeding.**
+Shared MySQL containers have been deprecated since the Dockerizer 3 release. Now we're completely removing them.
+
+**Dump all databases that you still need (if any)**:
+
+```shell
+# Single quotes in bash are escaped as '"'"' (single-double-single-double-single)
+docker exec <container> mysqldump -u<user> -p'<password>' <database> \
+    --routines --events --triggers --no-tablespaces --insert-ignore --skip-lock-tables \
+    | sed 's/DEFINER=[^*]*\*/\*/g' > <database>.sql
+```
+
+Replace the deprecated infrastructure with the new one containing just Traefik reverse proxy:
 
 ```shell
 # Shutdown deprecated containers
@@ -56,9 +67,9 @@ php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" compositi
 mv ./.dockerizer/reverse-proxy/* ./
 rm -rf ./.dockerizer/
 docker-compose up -d
-# At this point Traefik must be available: http://traefik.docker.local/
+# At this point, Traefik must be available: http://traefik.docker.local/
 
-# Move SSL certificates configuration to the new directory
+# Move the SSL certificates configuration to the new directory
 mv "${DOCKERIZER_PROJECTS_ROOT_DIR}"docker_infrastructure/local_infrastructure/configuration/certificates.toml ./traefik/configuration/certificates.toml
 cat ./traefik/configuration/certificates.toml
 
@@ -82,19 +93,21 @@ Note that only data volumes will be preserved. Any changes made inside the image
 # After upgrade #
 
 IMPORTANT! You can leave existing compositions as is. They will work, but you won't be able to use the new features
-related to databases. Remember that future upgrade will anyway require you to update your compositions.
+related to databases. Remember that future upgrades will anyway require you to update your compositions.
 
 ### Easier approach: Generate compositions again ###
 
-**We recommend to generate compositions once again with the new version of Dockerizer.** This is safer and easier.
+**We recommend generating compositions once again with the new version of Dockerizer.** This is safer and easier.
 You can also generate a new composition alongside the old one and compare them to know the difference.
 
 ```shell
-# 1. Navigate to your project root
+# 1. Navigate to your project's root
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"<project_directory>/
 # 2. Dump the database if you need. Don't do this inside the composition directory! It will be removed later.
 # Single quotes in bash are escaped as '"'"' (single-double-single-double-single)
-docker exec <container> mysqldump -u<user> -p<password> <database> --routines --events --triggers --no-tablespaces --insert-ignore --skip-lock-tables | sed 's/DEFINER=[^*]*\*/\*/g' | gzip > dump.sql.gz
+docker exec <container> mysqldump -u<user> -p'<password>' <database> \
+    --routines --events --triggers --no-tablespaces --insert-ignore --skip-lock-tables \
+    | sed 's/DEFINER=[^*]*\*/\*/g' > dump.sql
 # 3. Stop existing composition and remove volumes
 cd ./.dockerizer/<composition_directory>/
 docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml down --volumes
@@ -103,6 +116,7 @@ docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml down --vo
 # Remember that single quotes (`'`), double quotes (`"`), and backslash (`\`) in the password are not supported!
 cd ./../../
 php "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/bin/dockerizer composition:build-from-template -f \
+    --domains='<domains-with-and-without-www>'
     --with-mysql_database=<database> \
     --with-mysql_user=<user> \
     --with-mysql_random_password='<password>' \
@@ -112,11 +126,12 @@ php "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/bin/dockerizer compositi
 cd ./.dockerizer/<composition_directory>/
 docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml up -d --force-recreate
 # Check MySQL logs and ensure that DB and user were created
-docker logs <container> | grep 'Entrypoint'
-docker exec -it <container> mysql -u<user> -p <database>
-# 7. Import database
-cd ./../../
-php "${DOCKERIZER_PROJECTS_ROOT_DIR}"dockerizer_for_php/bin/dockerizer docker:mysql:import-db dump.sql.gz -c <container> -f
+# Replacing container name with a Dockerizer command that extracts is from the composition by service name
+docker logs $(DOCKERIZER composition:get-container-name mysql) | grep 'Entrypoint'
+# Dockerizer replacement for `docker exec -it <container> mysql -u<user> -p <database>`
+CONNECT -e
+# 7. Import database. Dockerizer replacement for several commands that copy the dump to the container and import it
+IMPORTDB -e ../../magento_db.sql
 ```
 
 **Pro advice.** We strongly recommend using `--with-environment=<env>` and keeping its value the same
@@ -128,7 +143,7 @@ without any questions to the user.
 
 To have the full power of the new version and be ready for the next upgrade, you need to do the following:
 1. Replace `SSL_CERTIFICATES_DIR` with `DOCKERIZER_SSL_CERTIFICATES_DIR` in the existing compositions.
-2. Update MyQL and PHPMyAdmin container configuration:
+2. Update MySQL and PHPMyAdmin container configuration:
 ```yaml
 services:
   mysql:
@@ -176,6 +191,7 @@ And remove `extra_hosts` directives except this one: `host.docker.internal:host-
 #!/bin/bash
 set -e
 
+# Remove PHP and NodeJS
 sudo apt purge php* -y
 sudo rm -rf /etc/php/ || true
 sudo apt purge nodejs -y
@@ -184,7 +200,7 @@ sudo apt update
 sudo apt upgrade -y
 sudo apt autoremove -y
 
-# Allow Dockerizer to write to `/etc/hosts` without asking for password
+# Allow Dockerizer to write to `/etc/hosts` without asking for a password
 # This is unsafe, but better than keeping the root password in a plain text file
 sudo setfacl -m "${USER}":rw /etc/hosts
 
@@ -193,9 +209,7 @@ curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -
 sudo apt update
 sudo apt install nodejs -y
 
-# === Upgrade to PHP 8.1. Replace with 8.2 if need. ===
-sudo apt purge php* -y
-sudo rm -rf /etc/php/ || true
+# === Install PHP 8.1. Replace with 8.2 if need. ===
 sudo apt install \
     php8.1-bz2 \
     php8.1-cli \
@@ -255,7 +269,7 @@ echo "memory_limit=2G
 done
 
 # === Upgrade Magento Coding Standard toolset ===
-cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"magento-coding-standard/
+cd "${PROJECTS_ROOT_DIR}"magento-coding-standard/
 git config core.fileMode false
 git reset --hard HEAD
 git checkout master

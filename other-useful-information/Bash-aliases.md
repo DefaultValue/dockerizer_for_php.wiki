@@ -99,6 +99,8 @@ alias GS='git status'
 alias GK='gitk --all &'
 ```
 
+Run `source ~/.bashrc` in all opened terminal windows to apply changes. Alternatively, you can restart your computer.
+
 Note that `~/misc/apps/` is a location created by [Ubuntu post-installation scripts](https://github.com/DefaultValue/ubuntu_post_install_scripts).
 This is why we sometimes use this path in the documentation. Replace it with your own location if needed.
 
