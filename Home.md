@@ -78,6 +78,12 @@ After running this single command, you're ready to run the Docker composition th
 
 See full description here: [composition:build-from-template](https://github.com/DefaultValue/dockerizer_for_php/wiki/Build-composition-from-template)
 
+## Traffic routing and containers isolation ##
+
+The below schema shows how the network traffic is routed from the host machine to the containers and back.
+
+![Infrastructure schema](https://raw.githubusercontent.com/DefaultValue/dockerizer_for_php/master/docker_infrastructure_schema.png)
+
 # Dockerizer limitations #
 
 For now, we support only the following images:
