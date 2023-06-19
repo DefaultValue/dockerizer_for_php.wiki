@@ -37,11 +37,11 @@ alias EXPORTDB='DOCKERIZER docker:mysql:export-db -c $(DOCKERIZER composition:ge
 ### Command arguments and options ###
 
 - `<dump>` (first argument): Path to the dump file. Can be either `.sql` or `.sql.gz` file.
-- `-c` (`--container`, required): container name or ID.
+- `-c` (`--container`, required): Container name or ID.
 - `-t` (`--target-image`, optional): Docker image name including registry domain (if needed) and excluding tags. If not specified, the image name is taken from the container's label `com.default-value.docker.registry.target-image`.
-- `-f` (`--force`, flag): ignore free space requirements (x1.6 from the uncompressed dump size).
-- `-e` (`--exec`, flag): execute import command instead of suggesting a manual tun when possible.
-- `--aws` (flag): force upload to AWS without a prompt. Missing this option in the non-interactive move (`-n`) means that the upload is not processed.
+- `-f` (`--force`, flag): Ignore free space requirements (x1.6 from the uncompressed dump size).
+- `-e` (`--exec`, flag): Execute import command instead of suggesting a manual tun when possible.
+- `--aws` (flag): Force upload to AWS without a prompt. Missing this option in the non-interactive move (`-n`) means that the upload is not processed.
 
 ### CAUTION! ###
 

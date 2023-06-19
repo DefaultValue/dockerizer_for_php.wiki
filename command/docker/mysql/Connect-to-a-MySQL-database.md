@@ -2,7 +2,7 @@
 
 ### Description ###
 
-Connect to a MySQL database or return a connection string. Returns approximate connection string on failure.
+Connect to MySQL database with the MySQL client from the given container.
 
 ### Usage ###
 
@@ -28,8 +28,8 @@ alias CONNECT='DOCKERIZER docker:mysql:connect -c $(DOCKERIZER composition:get-c
 
 ### Command options ###
 
-- `-c` (`--container`, required): container name or ID.
-- `-e` (`--exec`, flag): connect instead of returning a connection string.
+- `-c` (`--container`, required): Container name or ID.
+- `-e` (`--exec`, flag): Connect instead of returning a connection string.
 
 ### Required environment variables ###
 

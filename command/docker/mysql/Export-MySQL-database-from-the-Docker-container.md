@@ -9,7 +9,7 @@ Dump database from the MySQL Docker container.
 Example usage:
 
 ```shell
-php bin/dockerizer docker:mysql:connect -c <container>
+php bin/dockerizer docker:mysql:export-db -c <container>
 ```
 
 Advanced usage with aliases:
@@ -26,9 +26,9 @@ alias EXPORTDB='DOCKERIZER docker:mysql:export-db -c $(DOCKERIZER composition:ge
 
 ### Command options ###
 
-- `-c` (`--container`, required): container name or ID.
-- `-e` (`--exec`, flag): connect instead of returning a connection string.
-- `-a` (`--archive`, flag): archive dump with `gzip`.
+- `-c` (`--container`, required): Container name or ID.
+- `-e` (`--exec`, flag): Create a dump instead of returning respective commands.
+- `-a` (`--archive`, flag): Archive dump with `gzip`.
 
 ### How it works ###
 

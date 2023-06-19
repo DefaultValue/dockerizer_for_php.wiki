@@ -29,7 +29,7 @@ export XDEBUG_SESSION=PHPSTORM
 # === Mandatory Dockerizer variables ===
 export DOCKERIZER_PROJECTS_ROOT_DIR=${HOME}/misc/apps/
 export DOCKERIZER_SSL_CERTIFICATES_DIR=${HOME}/misc/certs/
-# === ASW variables ===
+# === AWS variables ===
 export AWS_ACCESS_KEY_ID=<aws_access_key_id>
 export AWS_SECRET_ACCESS_KEY=<aws_secret_access_key>
 export DOCKERIZER_AWS_S3_REGION=<default_aws_s3_region>

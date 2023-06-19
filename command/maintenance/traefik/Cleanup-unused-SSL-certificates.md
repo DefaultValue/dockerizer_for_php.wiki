@@ -4,8 +4,11 @@ Clean up unused SSL certificates.
 
 ### Description ###
 
-Remove SSL certificates from the `$DOCKERIZER_SSL_CERTIFICATES_DIR` and `$DOCKERIZER_TRAEFIK_SSL_CONFIGURATION_FILE`
-if they are not present in any `virtual-host.conf` file within the `$DOCKERIZER_PROJECTS_ROOT_DIR` directory.
+1. Search for SSL certificates in all `virtual-host.conf` files within the `$DOCKERIZER_PROJECTS_ROOT_DIR` directory.
+2. Remove SSL certificates from the `$DOCKERIZER_SSL_CERTIFICATES_DIR` if they are not found in any of the `virtual-host.conf` files.
+3. Get a list of certificate files left on the disk.
+4. Clean up the `$DOCKERIZER_TRAEFIK_SSL_CONFIGURATION_FILE` file from the entries that do not exist on the disk.
+
 Use at your own responsibility. Generating new certificates with [mkcert](https://github.com/FiloSottile/mkcert) if needed.
 
 Removing unused certificates:
