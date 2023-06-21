@@ -98,7 +98,7 @@ files you need to use:
 services:
   php:
     build:
-      context: .
+      context: ./../../
       dockerfile: ./dockerfiles/php/Dockerfile-production
 ```
 

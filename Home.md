@@ -86,7 +86,15 @@ The below schema shows how the network traffic is routed from the host machine t
 
 # Dockerizer limitations #
 
-For now, we support only the following images:
+### User and group IDs ###
+
+All PHP images include a user and group with IDs `1000:1000`. This is the default user and group IDs on Ubuntu. If you
+use a different user ID on your host machine, you will have issues with file permissions and sharing files between
+the host OS and the Docker container. We recommend using the same user ID on your host machine and inside the containers.
+
+### MySQL images ###
+
+For now, we support only the following MySQL images:
 - [mysql](https://hub.docker.com/_/mysql)
 - [mariadb](https://hub.docker.com/_/mariadb)
 - [bitnami/mariadb](https://hub.docker.com/r/bitnami/mariadb)
