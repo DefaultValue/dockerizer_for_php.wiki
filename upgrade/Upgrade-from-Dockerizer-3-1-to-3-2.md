@@ -85,8 +85,17 @@ rm -rf "${DOCKERIZER_PROJECTS_ROOT_DIR}"docker_infrastructure/
 ### 5. Update all Docker images (optional) ###
 
 We highly recommend updating all images to the latest versions. The easiest way to do this is to shut down all compositions
-and run `docker image prune -a` command. This will remove all unused (and thus just all) images. Fresh images will be
-downloaded when you start the compositions again.
+(except Traefik) and run `docker image prune -a -f` command. This will remove all unused (and thus just all) images.
+Fresh images will be downloaded when you start the compositions again.
+
+```shell
+# Check there are no running or stopped containers left
+docker ps -a
+# Remove all stopped containers
+docker container prune -a -f
+# Remove all unused images
+docker image prune -a -f
+```
 
 Note that only data volumes will be preserved. Any changes made inside the images will be lost.
 
