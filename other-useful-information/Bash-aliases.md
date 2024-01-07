@@ -23,7 +23,7 @@ esac
 # List files and directories in a human-readable format and sort them by size
 alias duhs='du -hs * | sort -h'
 
-# PHP xDebug 3.x config if you have it installed
+# PHP xDebug 3.x config
 export XDEBUG_SESSION=PHPSTORM
 
 # === Mandatory Dockerizer variables ===
@@ -42,14 +42,14 @@ COMPOSITIONS() {
     docker container ls --all --filter label=com.docker.compose.project --format "table $info"
 }
 
-# === docker-compose aliases ===
-alias DOWN='docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml down'
-alias DOWNV='docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml down --volumes'
-alias PS='docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml ps'
-alias RESTART='docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml restart'
-alias START='docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml start'
-alias STOP='docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml stop'
-alias UP='docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml up -d --force-recreate'
+# === docker compose aliases ===
+alias DOWN='docker compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml down'
+alias DOWNV='docker compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml down --volumes'
+alias PS='docker compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml ps'
+alias RESTART='docker compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml restart'
+alias START='docker compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml start'
+alias STOP='docker compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml stop'
+alias UP='docker compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml up -d --force-recreate'
 
 # === Dockerizer V3 aliases ===
 # Path to Dockerizer to make other aliases shorter
@@ -63,6 +63,8 @@ alias REINSTALL='DOCKERIZER magento:reinstall'
 alias CONNECT='DOCKERIZER docker:mysql:connect -c $(DOCKERIZER composition:get-container-name mysql)'
 alias IMPORTDB='DOCKERIZER docker:mysql:import-db -c $(DOCKERIZER composition:get-container-name mysql)'
 alias EXPORTDB='DOCKERIZER docker:mysql:export-db -c $(DOCKERIZER composition:get-container-name mysql)'
+# Dockerizer
+alias WATCH='DOCKERIZER maintenance:traefik:update-networks -c reverse-proxy --watch'
 
 # === Enter Docker containers ===
 alias PHP='docker exec -it $(DOCKERIZER composition:get-container-name php) bash'

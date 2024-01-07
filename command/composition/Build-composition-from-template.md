@@ -79,12 +79,19 @@ This is a production-like composition: `docker-compose -f docker-compose.yaml up
 
 Running the same with development tools like xDebug and phpMyAdmin: `docker-compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml up -d --force-recreate`.
 
-If the SSL certificate is not valid in Chrome/Firefox when you first run the app URL then run the following command
+### SSL Certificates ###
+
+Check the below in case of SSL errors and when the certificate CN in the browser says `Traefik DEFAULT CERTIFICATE`:
+
+1. If the SSL certificate is not valid in Chrome/Firefox when you first run the app URL then run the following command
 and restart the browser:
 
 ```shell
 mkcert -install
 ```
+
+2. If you generate a composition with the same main domain and different set of additional domains then you need to
+restart Traefik to reload certificates.
 
 ### Using custom Dockerfiles ###
 

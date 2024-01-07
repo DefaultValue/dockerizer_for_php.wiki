@@ -35,12 +35,14 @@ Restart your shell or run `source ~/.bashrc` (or another command for your shell)
 
 2. Ensure that ports `80` and `443` are free on your machine. They will be used by the [Traefik reverse-proxy](https://traefik.io/) to serve your applications.
 3. Add `auth.json` to `dockerizer_for_php/app/config/` directory. Required for Magento-related commands.
-4. Install Traefik reverse-proxy `php bin/dockerizer traefik:install`.
+4. Install Traefik reverse-proxy `php bin/dockerizer traefik:install` (check this article for MacOS and Docker Desktop support: [MacOS and Docker Desktop support](https://github.com/DefaultValue/dockerizer_for_php/wiki/MacOS-and-Docker-Desktop-support)):
 ```shell
 cd "${DOCKERIZER_PROJECTS_ROOT_DIR}"
 mkdir ./traefik-reverse-proxy/
 cd ./traefik-reverse-proxy/
-php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" composition:build-from-template --template=traefik
+# Use `--required-services=traefik_bridge_network` for MacOS and Docker Desktop
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" composition:build-from-template \
+    --template=traefik --required-services=traefik_host_network
 mv ./.dockerizer/reverse-proxy/* ./
 rm -rf ./.dockerizer/
 # Configure DOCKERIZER_TRAEFIK_SSL_CONFIGURATION_FILE
@@ -57,6 +59,8 @@ Use [Ubuntu post-installation scripts](https://github.com/DefaultValue/ubuntu_po
 set of PHP development tools including Dockerizer!
 
 # Generating Docker compositions #
+
+See full description here: [composition:build-from-template](https://github.com/DefaultValue/dockerizer_for_php/wiki/Build-composition-from-template)
 
 ```shell
 php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" composition:build-from-template \
@@ -76,8 +80,6 @@ This command will:
 
 After running this single command, you're ready to run the Docker composition that serves your app, or you can modify the generated files to fit your needs.
 
-See full description here: [composition:build-from-template](https://github.com/DefaultValue/dockerizer_for_php/wiki/Build-composition-from-template)
-
 ## Traffic routing and containers isolation ##
 
 The below schema shows how the network traffic is routed from the host machine to the containers and back.
@@ -86,18 +88,10 @@ The below schema shows how the network traffic is routed from the host machine t
 
 # Dockerizer limitations #
 
-### User and group IDs ###
+Pay attention to the [Limitations](https://github.com/DefaultValue/dockerizer_for_php/wiki/Limitations) page to avoid common issues.
 
-All PHP images include a user and group with IDs `1000:1000`. This is the default user and group IDs on Ubuntu. If you
-use a different user ID on your host machine, you will have issues with file permissions and sharing files between
-the host OS and the Docker container. We recommend using the same user ID on your host machine and inside the containers.
+# System requirements #
 
-### MySQL images ###
-
-For now, we support only the following MySQL images:
-- [mysql](https://hub.docker.com/_/mysql)
-- [mariadb](https://hub.docker.com/_/mariadb)
-- [bitnami/mariadb](https://hub.docker.com/r/bitnami/mariadb)
-
-1. MySQL password must not contain single quotes (`'`), double quotes (`"`), or backslash (``\``). Unfortunately, entrypoint scripts in different MySQL images use password environment variable differently. It is almost impossible to make it work with all of them. Thus, we decided to limit the password to a string without quotes. Other special characters are allowed.
-2. Remember that `$` character in the MySQL password becomes `$$` in the YAML files. Thus, `$$$` becomes `$$$$$$` in your `docker-compose*.yaml` files. This is specifics of the YAML format.
+- PHP 8.0.2, 8.1.x, 8.2.x, 8.3.x
+- PHP extensions: curl, json, pcntl, posix, simplexml, fileinfo, zip (see `composer.json` for the latest information)
+- Docker & docker compose. Tested with Docker version 20.10.21 and 24.0.7.

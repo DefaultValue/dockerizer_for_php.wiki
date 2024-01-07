@@ -1,11 +1,12 @@
-# `magento:test-dockerfiles` #
-
-Ensure Docker PHP images can be assembled and serve Magento as expected.
-
-### Deprecation notice ###
+# Deprecation notice #
 
 This command is deprecated and will be removed in the future. It does the same as `magento:test-templates` but uses
 Dockerfiles instead of pre-built images. Build images locally and use `magento:test-templates` instead.
+
+
+# `magento:test-dockerfiles` #
+
+Ensure Docker PHP images can be assembled and serve Magento as expected.
 
 ### Description ###
 

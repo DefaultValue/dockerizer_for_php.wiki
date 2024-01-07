@@ -23,11 +23,14 @@
 ***
 ### Maintenance ###
 * [maintenance:traefik:cleanup-certificates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Cleanup-unused-SSL-certificates)
+* [maintenance:traefik:update-networks](https://github.com/DefaultValue/dockerizer_for_php/wiki/Update-reverse-proxy-networks)
 ***
 ### Other ###
+* [MacOS and Docker Desktop support](https://github.com/DefaultValue/dockerizer_for_php/wiki/MacOS-and-Docker-Desktop-support)
 * [Bash aliases](https://github.com/DefaultValue/dockerizer_for_php/wiki/Bash-aliases)
 * [Install Symfony with Dockerizer](https://github.com/DefaultValue/dockerizer_for_php/wiki/Install-Symfony-with-Dockerizer)
 * [Running-apps-with-existing-Docker-compositions](https://github.com/DefaultValue/dockerizer_for_php/wiki/Running-apps-with-existing-Docker-compositions)
+* [Limitations](https://github.com/DefaultValue/dockerizer_for_php/wiki/Limitations)
 ***
 ### MySQL database images ###
 * [Building MySQL images with DB: how it works](https://github.com/DefaultValue/dockerizer_for_php/wiki/1.-Building-MySQL-images-with-DB)
@@ -40,3 +43,4 @@
 ***
 ### Upgrade ###
 * [Upgrade from Dockerizer 3.1 to 3.2](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upgrade-from-Dockerizer-3-1-to-3-2)
+* [Upgrade from Dockerizer 3.2 to 3.3](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upgrade-from-Dockerizer-3-2-to-3-3)
