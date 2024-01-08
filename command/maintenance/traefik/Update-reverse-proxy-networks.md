@@ -15,13 +15,13 @@ Not tested with Docker Desktop on Linux (who uses that?).
 One-time connect/disconnect Traefik proxy to/from Docker networks:
 
 ```shell
-php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" -d xdebug.mode=off maintenance:traefik:update-networks -c reverse-proxy
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" -d xdebug.start_with_request=trigger maintenance:traefik:update-networks -c reverse-proxy
 ```
 
 Continuous connect/disconnect Traefik proxy to/from Docker networks and watch for Docker network events (note the `--watch` option):
 
 ```shell
-php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" -d xdebug.mode=off maintenance:traefik:update-networks -c reverse-proxy --watch
+php "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" -d xdebug.start_with_request=trigger maintenance:traefik:update-networks -c reverse-proxy --watch
 ```
 
 Use the `-vvv` for verbose output in the debug mode to view all events data that Dockerizer receives from the Docker daemon.

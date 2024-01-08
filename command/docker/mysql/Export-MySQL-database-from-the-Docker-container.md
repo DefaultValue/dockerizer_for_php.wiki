@@ -18,7 +18,7 @@ Advanced usage with aliases:
 # Export a global variable containing the path to your projects root directory
 export DOCKERIZER_PROJECTS_ROOT_DIR=${HOME}/misc/apps/
 # Alias to run Dockerizer from any directory
-alias DOCKERIZER='php -d xdebug.mode=off ${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer'
+alias DOCKERIZER='php -d xdebug.start_with_request=trigger ${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer'
 # Run `EXPORTDB -e -a` to export create a compressed dump of a MySQL database.
 # You should be in the directory containing `docker-compose.yaml` file.
 alias EXPORTDB='DOCKERIZER docker:mysql:export-db -c $(DOCKERIZER composition:get-container-name mysql)'

@@ -79,7 +79,7 @@ fi
 > var/log/exception.log || true
 
 printf '\n>>> First install the previous module version.'
-php -d xdebug.mode=off "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" magento:test-module-install /path/to/the/previous_module_version/
+php -d xdebug.start_with_request=trigger "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" magento:test-module-install /path/to/the/previous_module_version/
 
 printf '\n>>> Copy newer module files from another directory'
 rm -rf ./app/code/Vendor/* ./generated/code/* ./generated/metadata/*
@@ -93,10 +93,10 @@ docker exec -it "${CURRENT_DIRECTORY}"-apache-prod php bin/magento deploy:mode:s
 docker exec -it "${CURRENT_DIRECTORY}"-apache-prod php bin/magento indexer:reindex
 
 printf '\n>>> Reinstall Magento and install the module after that'
-php -d xdebug.mode=off "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" magento:test-module-install /path/to/the/latest_module_code/
+php -d xdebug.start_with_request=trigger "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" magento:test-module-install /path/to/the/latest_module_code/
 
 printf '\n>>> Reinstall Magento with the module files included'
-php -d xdebug.mode=off "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" magento:test-module-install --together /path/to/the/latest_module_code/
+php -d xdebug.start_with_request=trigger "${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer" magento:test-module-install --together /path/to/the/latest_module_code/
 ```
 
 You can also write a PHP script to do this for you within multiple Magento instances. It is a good idea to add it
@@ -192,7 +192,7 @@ class InstallAndTest
     {
         $info = $this->magentoVersions[$domain];
         $installationCommand = sprintf(
-            'php -d xdebug.mode=off %s magento:setup %s --domains="%s www.%s" --template=%s --required-services=%s -n -f',
+            'php -d xdebug.start_with_request=trigger %s magento:setup %s --domains="%s www.%s" --template=%s --required-services=%s -n -f',
             self::DOCKERIZER,
             $info['magento'],
             $domain,

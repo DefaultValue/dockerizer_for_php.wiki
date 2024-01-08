@@ -53,7 +53,7 @@ alias UP='docker compose -f docker-compose.yaml -f docker-compose-dev-tools.yaml
 
 # === Dockerizer V3 aliases ===
 # Path to Dockerizer to make other aliases shorter
-alias DOCKERIZER='php -d xdebug.mode=off ${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer'
+alias DOCKERIZER='php -d xdebug.start_with_request=trigger ${DOCKERIZER_PROJECTS_ROOT_DIR}dockerizer_for_php/bin/dockerizer'
 # Compositions
 alias BUILD='DOCKERIZER composition:build-from-template'
 # Magento
@@ -87,8 +87,8 @@ alias MODEDEF='MAGENTO deploy:mode:set default'
 alias MODEPROD='MAGENTO deploy:mode:set production'
 
 alias CR='rm -rf var/cache/* var/page_cache/* var/view_preprocessed/* var/di/* var/generation/* generated/code/* generated/metadata/* pub/static/frontend/* pub/static/adminhtml/* pub/static/deployed_version.txt'
-alias MCS='php -d xdebug.mode=off ${DOCKERIZER_PROJECTS_ROOT_DIR}magento-coding-standard/vendor/bin/phpcs --standard=Magento2 --severity=1 '
-alias MND='php -d xdebug.mode=off ${DOCKERIZER_PROJECTS_ROOT_DIR}php-quality-tools/vendor/bin/phpmnd '
+alias MCS='php -d xdebug.start_with_request=trigger ${DOCKERIZER_PROJECTS_ROOT_DIR}magento-coding-standard/vendor/bin/phpcs --standard=Magento2 --severity=1 '
+alias MND='php -d xdebug.start_with_request=trigger ${DOCKERIZER_PROJECTS_ROOT_DIR}php-quality-tools/vendor/bin/phpmnd '
 
 # === Other aliases ===
 # Git aliases
