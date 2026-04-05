@@ -33,4 +33,3 @@ This is perfectly suitable for testing modules.
 ### Called from other commands ###
 
 - [magento:test-templates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-templates)
-- [magento:test-dockerfiles](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-DV-PHP-Dockerfies)

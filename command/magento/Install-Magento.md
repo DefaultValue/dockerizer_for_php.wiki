@@ -1,6 +1,11 @@
 # `magento:setup` #
 
-Generate Docker composition from the selected template and install Magento
+Generate Docker composition from the selected template and install Magento.
+
+Supported Magento versions: 2.4.2+
+
+The tool includes templates for older Magento versions if you need, but those versions are not installable anymore.
+Composer is unable to pull packages for those versions, and Magento installation fails.
 
 ### Description ###
 
@@ -142,7 +147,6 @@ See [composition:build-from-template](https://github.com/DefaultValue/dockerizer
 ### Called from other commands ###
 
 - [magento:test-templates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-templates)
-- [magento:test-dockerfiles](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-DV-PHP-Dockerfies)
 
 ### Executes other commands ###
 

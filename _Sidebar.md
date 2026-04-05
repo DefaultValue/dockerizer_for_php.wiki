@@ -19,7 +19,6 @@
 * [magento:reinstall](https://github.com/DefaultValue/dockerizer_for_php/wiki/Reinstall-Magento)
 * [magento:test-module-install](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-modules-installation)
 * [magento:test-templates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-Magento-templates)
-* [magento:test-dockerfiles](https://github.com/DefaultValue/dockerizer_for_php/wiki/Test-DV-PHP-Dockerfies)
 ***
 ### Maintenance ###
 * [maintenance:traefik:cleanup-certificates](https://github.com/DefaultValue/dockerizer_for_php/wiki/Cleanup-unused-SSL-certificates)
@@ -44,3 +43,4 @@
 ### Upgrade ###
 * [Upgrade from Dockerizer 3.1 to 3.2](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upgrade-from-Dockerizer-3-1-to-3-2)
 * [Upgrade from Dockerizer 3.2 to 3.3](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upgrade-from-Dockerizer-3-2-to-3-3)
+* [Upgrade from Dockerizer 3.3 to 3.4](https://github.com/DefaultValue/dockerizer_for_php/wiki/Upgrade-from-Dockerizer-3-3-to-3-4)
