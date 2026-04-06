@@ -2,9 +2,15 @@
 
 Generate Docker composition from the selected template and install Magento.
 
-Supported Magento versions: 2.4.2+
+Supported Magento versions:
+- 2.3.7
+- 2.4.2
+- 2.4.3
+- 2.4.4-pX (all patches except the first 2.4.4 release)
+- 2.4.5 and above
 
-The tool includes templates for older Magento versions if you need, but those versions are not installable anymore.
+The tool includes templates for older Magento versions if you need Docker for them,
+but those versions are not installable anymore.
 Composer is unable to pull packages for those versions, and Magento installation fails.
 
 ### Description ###
